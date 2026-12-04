@@ -1,0 +1,6 @@
+group,h,period,model,metric,value,precision,source
+availability,4,full,rw,rmse,263.48,0.005,rounded figure printed in the original review text
+availability,5,full,rw,rmse,308.36,0.005,rounded figure printed in the original review text
+availability,12,full,rw,rmse,575.99,0.005,rounded figure printed in the original review text
+mean_reconstructed,1,full,gap_vs_ar_mse_diff_block_interval_lo,mse_diff,-7688,0.5,rounded interval printed in the original review text; resampling design not documented
+mean_reconstructed,1,full,gap_vs_ar_mse_diff_block_interval_hi,mse_diff,-2378,0.5,rounded interval printed in the original review text; resampling design not documented

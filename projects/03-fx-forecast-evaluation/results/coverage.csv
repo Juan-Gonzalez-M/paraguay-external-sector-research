@@ -1,0 +1,9 @@
+series,frequency,first,last,n_valid,n_missing,n_gaps_gt_7_days,note
+tcn_referencial_venta_daily,daily,2012-08-06,2026-08-25,3502,,0,business-day quotes; gaps are counted between consecutive records
+usd_prom_venta_monthly,monthly,2012-09,2026-07,167,0,,"published monthly average, sell"
+mean_reconstructed,monthly,2012-09,2026-07,167,0,,mean of daily quotes
+last_record,monthly,2012-09,2026-07,167,0,,last daily quote of month
+months_excluded,monthly,2012-08,2026-08,167,2,0,n_valid = months kept; n_missing = months excluded (edge months or last record > 7 days from month end)
+dol,monthly,2012-06,2026-08,171,0,,"broad dollar index, monthly (FRED cache)"
+vix,monthly,2012-06,2026-08,171,0,,VIX monthly average (FRED cache)
+soja,monthly,2012-06,2026-08,171,0,,"soybean price Chicago, monthly (central bank statistical annex)"

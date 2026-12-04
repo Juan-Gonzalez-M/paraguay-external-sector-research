@@ -1,0 +1,158 @@
+{
+  "T1": {
+    "filas_seleccionadas.csv": {
+      "sha256_rewritten": "05ff3ff51e9a86c67d09bab6e77b4f69296c49f0e2fc9475dde3de61a7b912a8",
+      "sha256_reference": "05ff3ff51e9a86c67d09bab6e77b4f69296c49f0e2fc9475dde3de61a7b912a8",
+      "pass": true
+    },
+    "contabilidad_archivos.csv": {
+      "sha256_rewritten": "65af0f86599f3737452543c8c9f0266ff0f94e98b4483b5ed954146a65a8758f",
+      "sha256_reference": "65af0f86599f3737452543c8c9f0266ff0f94e98b4483b5ed954146a65a8758f",
+      "pass": true
+    }
+  },
+  "T2": {
+    "files_in_log": 120,
+    "distinct_months": 120,
+    "mismatches": [],
+    "pass": true
+  },
+  "T3": [
+    {
+      "file": "anual_origen.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 565,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "candidatos.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 24,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "candidatos_sensibilidades.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 168,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "colisiones.csv",
+      "byte_identical": false,
+      "pass": true,
+      "rows": 8,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [
+        "archivo",
+        "sha256_gz"
+      ],
+      "mismatches": []
+    },
+    {
+      "file": "composicion_posicion.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 749,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "concentracion.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 60,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "contabilidad_seleccion.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 110,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "episodios.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 6,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "etiquetas_origen.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 189,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "mensual_origen.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 2399,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "sensibilidades.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 7,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "soporte.csv",
+      "byte_identical": true,
+      "pass": true,
+      "rows": 60,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "excluded_columns": [],
+      "mismatches": []
+    },
+    {
+      "file": "descomposicion_valor_unitario.csv",
+      "byte_identical": false,
+      "pass": true,
+      "rows": 6,
+      "max_abs_diff": 1e-28,
+      "max_rel_diff": 1.0,
+      "excluded_columns": [],
+      "mismatches": []
+    }
+  ],
+  "T3_missing_in_new_run": [],
+  "T3_new_files_without_reference": [],
+  "pass": true
+}

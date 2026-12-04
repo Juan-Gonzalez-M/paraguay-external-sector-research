@@ -1,0 +1,8 @@
+projects/*/data/download/raw/
+.DS_Store
+._*
+__pycache__/
+*.log
+*.part
+projects/*/results/_runs/
+projects/*/data/download/m49/

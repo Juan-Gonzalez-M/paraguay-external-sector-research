@@ -1,0 +1,362 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Define the Target First: A Historical Evaluation of Simple PYG/USD Forecasting Methods},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Exchange rate forecasting; temporal aggregation; forecast evaluation; Paraguay},
+  pdfkeywords={exchange rate forecasting, monthly average, temporal aggregation, random walk, forecast evaluation, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+% Keep the next block together: break before it unless #1 of space remains (as needspace.sty).
+\makeatletter
+\newcommand{\keeplines}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@\vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup}
+\makeatother
+
+\renewcommand{\pubtitle}{Define the Target First:\\ A Historical Evaluation of Simple\\ PYG/USD Forecasting Methods}
+\renewcommand{\pubshorttitle}{Define the target first: a historical evaluation of PYG/USD forecasting methods}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, December 2026}
+\renewcommand{\pubjel}{F31, C53, E47}
+\renewcommand{\pubkeywords}{exchange rate forecasting; monthly average; temporal aggregation; random walk; forecast evaluation; Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay. This is a historical evaluation of forecasting methods based on econometric models, not a forecast.}
+
+\renewcommand{\pubnotice}{\vspace{4pt}\noindent\fcolorbox{pubaccent}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\color{black}\small \textbf{Note on the exchange-rate evaluation.} This repository contains no forecast of any future value of the PYG/USD rate. Its \NPred{} model-generated values are retrospective forecasts for months that had already been observed (the last is \PredLastTarget) and serve only to score methods against outcomes. They are not a projection, expectation or view of the Central Bank of Paraguay or of the author about the exchange rate, and are not investment advice.}}}
+
+\begin{document}
+\pubabstract{``Next month's exchange rate'' can mean the average of next month's daily quotes, the last quote of the month or the monthly average published later. Comparisons of forecasting methods usually leave that choice implicit, yet for an average it matters: under a random walk, the minimum-MSE forecast of next month's mean is this month's last daily value, not its average. This research brief takes that point to the Guarani/US dollar rate, in a retrospective and paired evaluation of simple econometric methods on the current data revision. For the monthly mean reconstructed from daily quotes, holding the last daily record fixed lowers the root mean squared error from \RmseMRw{} to \RmseMGap{} PYG per USD; for the published average, a separate series, the gain is smaller and less certain. The lesson is to fix the target before comparing methods. The ranking is descriptive: no rule is selected and no forecast is issued.}
+\makepubcover
+
+\section{Introduction and contribution}
+
+A forecast of ``the exchange rate next month'' can refer to different objects. It can be the average of next month's daily quotes, the last quote of next month, or the monthly average that is later published. These targets move together, but they are not interchangeable, and the choice changes which method looks best. This research brief asks a narrow question: \emph{for the Guarani/US dollar rate, how do simple forecasting methods rank once the monthly target is fixed in advance?}
+
+The starting point is the familiar difficulty of beating a random walk for exchange rates \citep{MeeseRogoff1983,Rossi2013}. A less discussed point is temporal aggregation. If the daily rate follows a random walk, the expected average of next month equals today's last daily value, whereas the average of the current month lags behind it. Averages of a random walk therefore have predictable first differences \citep{Working1960}. A ``no change'' forecast for the monthly average thus depends on which level is held fixed.
+
+This point is not new. \citet{McCarthySnudden2025} study forecasts of period-average exchange rates across many countries and show how the choice between the period average and the end-of-period value, and the use of daily data, changes the benchmark and the conclusions. The contribution here is applied. It brings that comparison to Paraguay, adds the published monthly average, a separately published series, as a third target distinct from the mean reconstructed from daily quotes, and states a practical rule: define what is forecast (mean of the month, last record or published average) before comparing methods.
+
+The exercise is a historical evaluation of methods. It is retrospective and uses the current revision of the data with assumed, not observed, publication lags, so it is not a real-time evaluation. Specifications were written down before this reimplementation was run, but an earlier evaluation by the author had already examined this sample, so they are not pre-specified with respect to these data. All comparisons are paired on the same origins, and the resulting ranking is descriptive: no method is selected as a rule, and no forecast is issued beyond the last origin.
+
+\section{Targets and data}\label{sec:data}
+
+All targets come from the daily reference exchange rate (sell), with \NDaily{} business-day quotes from \DailyFirst{} to \DailyLast, and from the published monthly average exchange rate (sell). For each month, three targets are defined:
+\begin{itemize}
+\item the \emph{reconstructed mean}, the simple average of the daily quotes of the month;
+\item the \emph{last record}, the last daily quote of the month;
+\item the \emph{published average}, the monthly average as published.
+\end{itemize}
+The three are never interchanged. The two edge months of the daily span are excluded, and so would be any month whose last quote falls more than \MaxGapDays{} days before month end; none does (Table~\ref{tab:design}). Figure~\ref{fig:targets} shows the three series and their differences.
+
+The reconstructed mean and the published average are not the same number. Their difference is \OvrMeanAll{} PYG per USD on average over all months, with swings of both signs, and it was largest in 2019--2022 (Table~\ref{tab:ovr}). The published average is a separate series, not computed here from the same daily records, and this brief does not investigate the source of the difference; it treats the two as distinct targets.
+
+The models with controls use three external monthly variables: the US dollar broad index, implied equity volatility and the soybean price. Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}.
+
+\begin{figure}[t]
+\includegraphics{figures/fig_targets.pdf}
+\caption{The three monthly targets (top) and two of their differences (bottom), in PYG per USD. The shaded span marks the evaluation period of the forecast origins and their targets.}
+\label{fig:targets}
+\end{figure}
+
+\section{Design}\label{sec:design}
+
+With the three targets fixed, the main comparison has \NOrig{} common forecast origins, \OrigFirst{} to \OrigLast, at a one-month horizon, with two subperiods, 2019--2022 and 2023--2026. At each origin the information set is every daily quote of that month, the published average of that same month, assumed to be already available, and the controls up to the previous month, all in a single retrospective vintage of each series.
+
+All models were specified in writing before this reimplementation, following the earlier evaluation. Each forecasts the log change of the target from a base level by direct ordinary least squares on an expanding window, with at least \MinTrain{} training months; forecasts are scored in levels.
+\begin{itemize}
+\item \emph{No change}: the target's own current level is held fixed. For the reconstructed mean, this is no change in the average.
+\item \emph{Last value fixed}: the last daily record of the origin month is held fixed. For the last record it coincides with no change by construction.
+\item \emph{AR}: the target's own lagged change.
+\item \emph{With controls}: the AR model plus the lagged changes in the US dollar broad index and the soybean price, and lagged log implied equity volatility.
+\end{itemize}
+
+The main comparison assumes that the published average of the origin month is already available at the origin. A second exercise, of conservative availability, cuts the information set earlier: it forecasts the published average at horizons of 1, \LongH{} months under a cautious calendar. At the origin, the last daily record of the month is known; the published average is known only up to the previous month; external controls are known up to two months earlier; and only matured training labels are used. No change here holds the last daily record fixed. The alternatives are an AR on the last record, the gap between the last record and the previous published average, an \emph{own-rate rule} combining the own change of the last record, that gap and the lagged change of the published average, and the own-rate rule plus controls. At longer horizons, origins whose target is not yet observed are dropped (Table~\ref{tab:design}). A sensitivity analysis added afterwards, not specified in advance, adds one more month of publication delay to the published average, the matured labels and the controls, on the same origins (Table~\ref{tab:avlag}).
+
+In both exercises, accuracy is the root mean squared error (RMSE) in PYG per USD. For each pair of methods on the same origins, the mean difference in squared errors is reported with 95\% moving-block bootstrap intervals \citep{Kunsch1989}, with block lengths of \Blocks{} months, and a Diebold--Mariano statistic with a heteroskedasticity and autocorrelation consistent variance \citep{DieboldMariano1995}. The intervals are pointwise and exploratory, without adjustment for multiple comparisons; at longer horizons, blocks at least as long as the horizon are preferred. The statistic is a diagnostic only: comparisons are many and the models are nested in part.\footnote{The fixed specifications follow an earlier evaluation by the author. Of \ParN{} reference figures from that evaluation, \ParExact{} are reproduced exactly and \ParApprox{} approximately, within \ParTol\% in RMSE and with the same ranking (Table~\ref{tab:design}).}
+
+\section{Results}
+
+\subsection{The target decides which method looks best}
+
+For the reconstructed mean, holding the last daily record fixed gives the lowest RMSE, \RmseMGap{} against \RmseMRw{} for no change in the average (Table~\ref{tab:rmse}). AR and the model with controls improve on no change, but by much less. The advantage of the last value appears in both subperiods, and its block intervals exclude zero for every block length (Tables~\ref{tab:inf} and~\ref{tab:blocks}). In this comparison each origin uses all daily quotes of its month, the published average of that same month, assumed to be already available at the origin, and the controls up to the previous month; the conservative exercise below cuts earlier. Every exercise uses a single retrospective vintage of each series, not the data as available at each origin.
+
+For the last record, holding the last value fixed brings no gain, because it \emph{is} the no-change forecast for that target, and no alternative is clearly better: the model with controls has a slightly lower RMSE in the full sample, a small and uncertain gain whose intervals include zero.
+
+For the published average, the last value fixed again has the lowest full-sample RMSE, \RmseOGap{} against \RmseORw. The gain is smaller than for the reconstructed mean, and its full-sample intervals include zero (Tables~\ref{tab:inf} and~\ref{tab:blocks}). In 2023--2026 the gain is larger than in 2019--2022 (Figure~\ref{fig:cumloss}). Because the published average is a separate series, this comparison may also reflect differences between the series, not only averaging.
+
+\begin{table}[t]
+\caption{RMSE at a one-month horizon, by target and method (PYG per USD)}
+\label{tab:rmse}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & No & & With & Last value & Ratio: last \\
+Target & change & AR & controls & fixed & value / no change \\
+\midrule
+\TabRmseRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Paired comparisons on the same origins, \OrigFirstShort{}--\OrigLastShort. Bold: lowest RMSE in the row. For the last record, last value fixed and no change are the same forecast.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_ratios.pdf}
+\caption{RMSE of each method relative to no change, one-month horizon, full sample. Values below one favour the method. For the last record, last value fixed coincides with no change.}
+\label{fig:ratios}
+\end{figure}
+
+Why does holding the last value fixed win for the mean? The ranking follows from the target. Under a daily random walk, the last record of the month is the conditional expectation of next month's average, while the current monthly average still contains quotes from early in the month. No change in the average therefore lags, and part of its error is predictable. An AR on the monthly mean captures some of that predictable part; holding the last record fixed captures more, without estimation. This is a property of averaging, not evidence of an exploitable signal in the exchange rate. The argument applies to the reconstructed mean; for the published average it is at most part of the explanation.
+
+\begin{table}[t]
+\caption{Paired comparisons with last value fixed, one-month horizon, full sample}
+\label{tab:inf}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+ & & Mean & \multicolumn{2}{c}{Block bootstrap 95\% interval} & DM \\
+\cmidrule(lr){4-5}
+Target & Alternative & difference & Block 6 & Block 12 & statistic \\
+\midrule
+\TabInfRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Difference: mean of the squared error of last value fixed minus that of the alternative, in (PYG per USD)$^2$; negative values favour last value fixed. DM: Diebold--Mariano statistic, a diagnostic only. Intervals with block length 3 and by subperiod are in Table~\ref{tab:blocks}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_cumloss.pdf}
+\caption{Cumulative difference in squared errors, no change minus last value fixed, one-month horizon, in thousands of (PYG per USD)$^2$. A rising line means that last value fixed is doing better. The dotted line marks the start of the 2023--2026 subperiod.}
+\label{fig:cumloss}
+\end{figure}
+
+\subsection{Conservative availability: no change has the lowest RMSE at longer horizons}
+
+Under the cautious calendar, the target is the published average and no change holds the last daily record fixed. At one month, the own-rate rule has the lowest RMSE in the full sample, \AvOwn{} against \AvRw{} (Table~\ref{tab:avail}). That result does not hold in 2023--2026, when the rule does worse than no change, \AvOwnB{} against \AvRwB{} (Table~\ref{tab:availsub}). Its full-sample interval includes zero (Table~\ref{tab:availinf}). The advantage also depends on the assumed lag: with one more month of publication delay, the rule's RMSE rises to \AvOwnLag{}, above no change (Table~\ref{tab:avlag}).
+
+At horizons of \LongH{} months, no alternative evaluated obtained a lower sample RMSE than no change over the full sample (Table~\ref{tab:avail} and Figure~\ref{fig:horizon}). This is a sample ranking by RMSE, not evidence that the methods are equivalent: most intervals are wide and include zero. The overlapping origins do not establish an effective sample size; the Diebold--Mariano statistic is only a diagnostic in these partly nested comparisons, for which a Clark--West test \citep{ClarkWest2007} would be the reference; blocks of 3 and 6 months do not cover the 12-month horizon; and the intervals are pointwise, without adjustment for multiple comparisons. By mean absolute error the ranking at 12 months reverses, and every alternative has a lower error than no change (Table~\ref{tab:avmae}). In 2019--2022 some alternatives did better than no change at every longer horizon, and in 2023--2026 none did; the ranking moves across subperiods (Table~\ref{tab:availsub}).
+
+\begin{table}[t]
+\caption{Conservative availability: RMSE of the published average by horizon, full sample (PYG per USD)}
+\label{tab:avail}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & No change & AR on & Gap to & Own-rate & Own-rate rule \\
+$h$ & Origins & (last record held) & last record & published & rule & + controls \\
+\midrule
+\TabAvRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright No change holds the last daily record of the origin month fixed. Bold: lowest RMSE in the row. Subperiods are in Table~\ref{tab:availsub} and paired intervals in Table~\ref{tab:availinf}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_horizon.pdf}
+\caption{Conservative availability: RMSE of each alternative relative to no change by horizon, full sample. Values below the dashed line favour the alternative.}
+\label{fig:horizon}
+\end{figure}
+
+\keeplines{10\baselineskip}
+\section{What this shows and what it does not}
+
+The results above are a ranking, not a selected rule. The specifications were written down before this reimplementation, but an earlier evaluation had already examined this sample, so there is no pre-specification prior to it. Every method is reported, and the ranking describes this sample: it is not an estimate of future accuracy, and no method is recommended for operational use.
+
+Nor is the ranking a real-time result. The evaluation uses the current revision of the data and assumed publication lags. Actual release dates, revisions and intra-month information are not modelled, and, as shown above, the one-month gain of the own-rate rule reverses with one more month of delay.
+
+The sample is also short. With \NOrig{} monthly origins, intervals are wide. In the full sample, only the comparisons of the last value with the other methods for the reconstructed mean have intervals away from zero at every block length, and the intervals are pointwise and exploratory, not adjusted for multiple comparisons. A further reason for caution is that there are two averages. The published average differs from the mean reconstructed from daily quotes, which is why results for the two are reported separately, and comparisons involving the published average may also reflect differences between the series.
+
+Finally, the model set is narrow. Forward rates, equilibrium-rate models and error-correction specifications are outside the scope, and the result says nothing about them.
+
+\section{Conclusion}
+
+For the Guarani/US dollar rate, which simple forecasting method looks best depends on what is forecast. For the monthly mean reconstructed from daily quotes, holding the last daily record fixed clearly beats no change in the average, as averaging implies. For the last record, holding the last value fixed is the no-change forecast itself, and the small gain of the model with controls has intervals that include zero; for the published average the gain is smaller and less certain. Under a cautious calendar, no alternative evaluated had a lower full-sample RMSE than no change at \LongH{} months, although at 12 months all had a lower mean absolute error, and the one-month gain of the own-rate rule did not survive in 2023--2026 or with one more month of publication delay. The practical rule is to state the target before comparing methods. A natural next step is a real-time evaluation with observed release dates and intra-month information.
+
+\clearpage
+\bibliographystyle{plainnat}
+{\raggedright
+\bibliography{references}
+\par}
+\clearpage
+
+\appendix
+\section{Additional tables}
+
+\begin{table}[h]
+\caption{Design and data}
+\label{tab:design}
+\begin{threeparttable}
+\small
+\begin{tabular}{lr}
+\toprule
+Item & Value \\
+\midrule
+Daily quotes, \DailyFirst{} to \DailyLast & \NDaily \\
+Months with the three targets & \NMonths \\
+Edge months excluded & \NMonthsExcl \\
+Maximum gap between last quote and month end (days) & \MaxGapDays \\
+Common origins, one-month horizon, \OrigFirstShort{}--\OrigLastShort & \NOrig \\
+\quad 2019--2022 / 2023--2026 & \NOrigA{} / \NOrigB \\
+Minimum training months & \MinTrain \\
+Bootstrap draws per interval & \NBoot \\
+Block lengths (months) & \Blocks \\
+\midrule
+\multicolumn{2}{l}{\emph{Conservative availability: origins used (dropped, target not yet observed)}} \\
+$h=4$ & \NAvFour{} (\NExclFour) \\
+$h=5$ & \NAvFive{} (\NExclFive) \\
+$h=12$ & \NAvTwelve{} (\NExclTwelve) \\
+\midrule
+\multicolumn{2}{l}{\emph{Earlier evaluation: reference figures}} \\
+Total & \ParN \\
+Reproduced exactly & \ParExact \\
+Reproduced approximately (RMSE within \ParTol\%, same ranking) & \ParApprox \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Reconstructed mean minus published average (PYG per USD)}
+\label{tab:ovr}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Months & $n$ & Mean & Std.\ dev. & Min. & Max. \\
+\midrule
+\TabOvrRows
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Last value fixed against no change: intervals by block length and subperiod}
+\label{tab:blocks}
+\begin{threeparttable}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & & Mean & \multicolumn{3}{c}{Block bootstrap 95\% interval} \\
+\cmidrule(lr){5-7}
+Target & Sample & $n$ & difference & Block 3 & Block 6 & Block 12 \\
+\midrule
+\TabBlocksRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Difference as in Table~\ref{tab:inf}; negative values favour last value fixed. The last record is omitted because both forecasts coincide.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Conservative availability: RMSE by subperiod (PYG per USD)}
+\label{tab:availsub}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrrr}
+\toprule
+ & & & No change & AR on & Gap to & Own-rate & Own-rate rule \\
+$h$ & Sample & Origins & (last record held) & last record & published & rule & + controls \\
+\midrule
+\TabAvSubRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Bold: lowest RMSE in the row.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Conservative availability: paired comparisons with no change (last record held), full sample}
+\label{tab:availinf}
+\begin{threeparttable}
+\small
+\begin{tabular}{rlrrr}
+\toprule
+ & & Mean & Block bootstrap & DM \\
+$h$ & Alternative & difference & 95\% interval & statistic \\
+\midrule
+\TabAvInfRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Difference: mean of the squared error of no change minus that of the alternative, in (PYG per USD)$^2$; positive values favour the alternative. Block length 6 up to $h=5$ and 12 at $h=12$, at least the horizon. Intervals are pointwise, not adjusted for multiple comparisons. DM: Diebold--Mariano statistic, a diagnostic only.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Conservative availability with one more month of publication delay: RMSE by horizon, full sample (PYG per USD)}
+\label{tab:avlag}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & No change & AR on & Gap to & Own-rate & Own-rate rule \\
+$h$ & Origins & (last record held) & last record & published & rule & + controls \\
+\midrule
+\TabAvLagRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright As Table~\ref{tab:avail}, with the published average and the matured training labels known up to two months before the origin and the controls up to three months before; same origins. Bold: lowest RMSE in the row.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Conservative availability: mean absolute error by horizon, full sample (PYG per USD)}
+\label{tab:avmae}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & No change & AR on & Gap to & Own-rate & Own-rate rule \\
+$h$ & Origins & (last record held) & last record & published & rule & + controls \\
+\midrule
+\TabAvMaeRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Same forecasts and origins as Table~\ref{tab:avail}. Bold: lowest mean absolute error in the row.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}

@@ -1,0 +1,13 @@
+# Datos y trazabilidad
+
+La adquisición utilizada ya existía en un almacenamiento compartido del autor [ruta interna omitida en la versión pública]. Se referencia `inventory_aduana.csv` y 120 CSV.gz de 2015–2024; no se copia ni modifica la fuente compartida. El inventario contiene URL, fecha de adquisición y hashes de los bytes originales y comprimidos. La lectura completa verifica ambos hashes por archivo. La fecha del cálculo no crea una vintage estadística nueva.
+
+La extracción produce `fuentes.csv`, `encabezados.json`, `contabilidad_archivos.csv` y `filas_seleccionadas.csv`. Esta última es una proyección de investigación de 10.309 filas de tres productos, conservando archivo, ordinal CSV, líneas físicas, operación, destinación, país de origen, procedencia, posición nacional, texto numérico y JSON de campos originales. Las coordenadas distinguen filas del CSV de líneas físicas. El resto de registros recibe una clasificación contable, sin tomarlo como muestra de estos fertilizantes.
+
+`raw_json` conserva incluso errores de codificación preexistentes. La extracción usa latin-1 como los programas de adquisición anteriores; los encabezados se reconocen mediante alias explícitos y las descripciones no se corrigen silenciosamente. La cifra numérica derivada vive en columnas separadas. La incidencia de decimales con coma inicial queda en INCIDENCIAS.md; las salidas v1 permanecen disponibles.
+
+La población IC04 se refiere a declaraciones de consumo con documento de transporte. No se denomina total de importaciones de Paraguay. Se registran por separado fracciones complementarias y otros destinos. Una coincidencia despacho/ítem genera una colisión explícita, no una decisión automática de duplicado. Se bloquea el producto-año afectado según el contrato, mientras las filas originales continúan accesibles.
+
+Una suma país-producto vacía vale cero sólo como suma de registros observados dentro de archivos completos y admisibles. No se fabrica una fila fuente con valor cero ni se convierte un archivo ausente en comercio nulo. El campo `registros_lider_actual` permite distinguir que el líder no aparece de que aparezca con cantidad cero. La cantidad cero declarada se conserva y bloquea su producto-año para el análisis que requiere kilos positivos.
+
+La cobertura termina en 2024 por disponibilidad completa del archivo local; diciembre 2025 falta. No se extrapola 2025 ni se extiende hasta 2026. FOB USD es valor nominal en frontera de exportación; el cociente FOB/kg es valor unitario, no precio homogéneo ni costo CIF o precio al agricultor. Las cantidades están en kg de mercancía, no nutrientes. Un origen dominante tampoco demuestra dependencia del consumo nacional, porque faltan producción local e inventarios.

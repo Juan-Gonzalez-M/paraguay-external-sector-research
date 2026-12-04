@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below. The research is preliminary and in progress. The MIT licence covers the code; derived data remain subject to their publishers' terms (see DATA_SOURCES.md)."
+title: "Paraguay external sector research: preliminary and exploratory work"
+type: software
+authors:
+  - family-names: "Gonzalez Masulli"
+    given-names: "Juan Manuel"
+repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-external-sector-research"
+version: 1.0.3
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - Paraguay
+  - fertilizer imports
+  - supplier diversification
+  - customs data
+  - external shocks
+  - exchange rate forecasting
+  - forecast evaluation

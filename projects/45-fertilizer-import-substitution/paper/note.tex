@@ -1,0 +1,373 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={When Imports from the Dominant Origin Fall: Reallocation and Total Volume in Paraguay's Fertilizer Imports},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Fertilizer imports; supplier concentration; customs data; Paraguay},
+  pdfkeywords={fertilizer imports, origin substitution, supplier concentration, customs declarations, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+\newcommand{\Rr}{\ensuremath{R}}
+\newcommand{\code}[1]{\texttt{#1}}
+% Keep the next block together: break before it unless #1 of space remains (as needspace.sty).
+\makeatletter
+\newcommand{\keeplines}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@\vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup}
+\makeatother
+
+\renewcommand{\pubtitle}{When Imports from the Dominant Origin Fall:\\ Reallocation and Total Volume in Paraguay's\\ Fertilizer Imports}
+\renewcommand{\pubshorttitle}{Reallocation and total volume in Paraguay's fertilizer imports}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, November 2026}
+\renewcommand{\pubjel}{F14, Q17, C81}
+\renewcommand{\pubkeywords}{fertilizer imports; supplier concentration; substitution across origins; customs declarations; small open economy; Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay. This is a preliminary, descriptive pilot.}
+
+\begin{document}
+\pubabstract{Paraguay imports its fertilizers, and for each product a single origin has often supplied a large share of the kilograms. When registered imports from that origin fall, do other origins fill the gap, or does total volume fall with them? This research brief applies a fixed accounting rule to Paraguay's customs import declarations for urea, potassium chloride and diammonium phosphate (DAP), \YFirst--\YLast. Other origins fully offset the leader's fall in \NFullWord{} of \NEpWord{} episodes, both DAP and both resting on few declaration rows; by construction, these are the episodes in which total volume did not fall. In 2022, with Russia the previous leader in all three products, total volume fell and the offsets were partial. In an exact accounting split, the leader's lower share accounts for at least \ReallocShMin\% of its loss in every episode, under the valuation convention used. The reading moves with the reference period and the horizon; the exercise is descriptive, not causal.}
+\makepubcover
+
+\section{Introduction and contribution}
+
+Paraguay imports urea, potassium chloride and diammonium phosphate, and for each product a single origin has often accounted for a large share of the kilograms it registers (Figure~\ref{fig:volumes}). Because Paraguay takes world fertilizer prices as given, this research brief sets prices aside and asks a narrower, descriptive question: \emph{when registered imports of a fertilizer product from its dominant origin fall, do imports from other origins offset the drop in total volume?}
+
+Trade theory treats goods from different origins as imperfect substitutes \citep{Armington1969}, and the set of supplying origins changes over time \citep{Feenstra1994,BrodaWeinstein2006}. Neither implies how much of a fall at one origin is replaced by others in a given episode. This research brief does not estimate an elasticity. Its contribution is twofold. First, it builds a traceable product $\times$ origin $\times$ year panel from public customs declarations. Second, it applies a reproducible accounting rule, with thresholds fixed before any episode was computed. The rule classifies each selected episode as a partial or full offset, splits the leader's loss exactly into a scale term and a reallocation term, and records whether concentration reappears in another origin. Every candidate is published, including those that fail the rule or are blocked by data problems, and all variants of the rule are reported next to the headline (Section~\ref{sec:sens}).
+
+The design is retrospective and descriptive. A fall selected on the observed quantity does not identify a supply shock: it may reflect demand, inventories, quality, customs procedures or voluntary substitution. Nothing here measures effective supply, fertilizer use, inventories or welfare, and nothing here recommends a supplier country.
+
+\section{Data}\label{sec:data}
+
+The data are item-level customs import declarations for Paraguay, January \YFirst{} to December \YLast. Three products are studied, each defined by a six-digit subheading of the Harmonized System: urea, potassium chloride (KCl) and diammonium phosphate (DAP).\footnote{The subheadings are \HSU{} (urea), \HSK{} (potassium chloride) and \HSD{} (DAP).} Table~\ref{tab:support} in the appendix counts the declaration rows used.
+
+Within these products, the primary population is imports for consumption: declarations under that customs regime, not all physical entries, and not called total imports of Paraguay. Adding releases from bonded warehouses, which are not treated as equivalent, is a sensitivity.\footnote{In the customs regime codes used in the tables and figures, imports for consumption with a transport document are IC04 and nationalisation from a bonded warehouse is IC09.}
+
+The declarations are then aggregated to product $\times$ country of origin $\times$ year, the unit of analysis. Quantities and shares are in kilograms of merchandise, not nutrients. The country of \emph{origin} is taken from its own field through an explicit label-to-code correspondence checked against a standard country classification; the country of provenance is never used as a proxy.
+
+Not every product-year can be used. Two are blocked by data problems: urea 2019, by a row with a declared zero quantity, and potassium chloride 2024, by repeated declaration/item keys. Those rows are kept and the affected years are not repaired (Table~\ref{tab:support}). Figure~\ref{fig:volumes} shows the admissible annual volumes by origin.
+
+Because the source records are individual declarations, the released tables do not show the kilograms or FOB value of any cell built from a single declaration row, nor of any other cell from which such a value could be recovered by difference. Concentration indices and other non-linear summaries are withheld conservatively where they could reveal such values; this is not an exhaustive proof for non-linear channels. Withheld cells are pooled or printed n.p.; Appendix~\ref{app:disclosure} gives the details. The analysis itself uses all published rows; only the released tables are suppressed.
+
+\begin{figure}[t]
+\includegraphics{figures/fig_volumes.pdf}
+\caption{Annual kilograms declared as imports for consumption, by country of origin. Origins named in the text have their own colour; all others are grouped in grey. Triangles mark the years selected as episodes under the main rule. Blocked product-years are not shown. Vertical scales differ across panels.}
+\label{fig:volumes}
+\end{figure}
+
+\section{Method}\label{sec:method}
+
+For product $p$ and year $t$, let $q_{o}$ be origin $o$'s mean annual quantity over the \RefWindowWord{} reference years $t-2$ and $t-1$, and $Q=\sum_o q_o$. The previous leader $\ell$ is the origin with the largest $q_o$, chosen before looking at year $t$; an exact tie excludes the candidate. A candidate is an \emph{episode} if
+\begin{equation*}
+q_\ell/Q \ge \ThrLeaderDec \quad\text{and}\quad (q_\ell - x_\ell)/q_\ell \ge \ThrFall\%,
+\end{equation*}
+where $x_o$ is origin $o$'s quantity in $t$. With the leader's loss $D=q_\ell-x_\ell$ and the net change of all other origins $G=\sum_{o\ne\ell}(x_o-q_o)$, which can be negative, the substitution ratio is
+\begin{equation*}
+R = G/D,
+\end{equation*}
+not truncated. With $X=\sum_o x_o$ and the leader's shares $s_0=q_\ell/Q$ in the reference and $s_1=x_\ell/X$ in $t$, the leader's loss splits exactly into
+\begin{equation*}
+D = \underbrace{-s_0\,(X-Q)}_{\text{scale}} + \underbrace{(s_0-s_1)\,X}_{\text{reallocation}}.
+\end{equation*}
+The scale term is the loss the leader would have had if it had kept its reference share while total volume changed. The reallocation term is the loss from its lower share, valued at the total of year $t$. The split is therefore an accounting contribution under this valuation convention, not a cause. The reverse convention is also exact and gives a larger reallocation term whenever total volume fell.\footnote{The reverse convention values the scale term at the final share, $-s_1(X-Q)$, and the share change at the reference volume, $(s_0-s_1)Q$. Table~\ref{tab:figures} compares the minimum reallocation share under both conventions.} Because total volume changes by $X-Q=G-D$, $R=1+(X-Q)/D$ and the scale term equals $s_0(1-R)D$. So $R\ge 1$ is, by construction, the same event as total volume not falling and as a scale term that is not positive; these are not reported as separate findings. The split was defined after the episodes were fixed: it describes them and does not change the rule. No $p$-values or standard errors are computed, because products and years share global and local conditions and the episodes are not independent draws.
+
+The reference period and episode rule were fixed in writing before the first episode calculation. This followed a first inspection of the data, and the thresholds did not change afterwards. Two data corrections, to how numbers are read and to how country names are mapped, were made after preliminary results were reviewed. The rule is therefore not an intact hold-out or a historical pre-registration. A non-overlapping selection keeps, per product, the first episode in time and any later one at least three years after the last kept, so that the windows $t-2,\dots,t$ do not overlap.
+
+\section{Results}
+
+Under the main rule, \NEpWord{} candidates are episodes (Table~\ref{tab:episodes}). Other origins fully offset the leader's fall in \NFullWord{} of them, both DAP (2021 and 2024), and in both total quantities rose. All three 2022 episodes, each with Russia as the previous leader, show partial offsets, with total quantities below the 2020--2021 mean. The non-overlapping selection drops DAP 2022 after DAP 2021 and still contains both full offsets (Table~\ref{tab:support}). These episodes are not independent shocks, and the fraction of full offsets is not a probability of national resilience.
+
+How much of each loss reflects a smaller total and how much a lower share? The leader's share fell in every episode, and under the convention used the reallocation term is at least \ReallocShMin\% of the leader's loss in all \NEpWord{} (Table~\ref{tab:episodes}; the relative fall in the leader's share is in Table~\ref{tab:figures}). In the \NPartialWord{} partial offsets, the scale term, the leader's reference share of the fall in total volume, accounts for the rest. In the \NFullWord{} full offsets, total volume rose, so the scale term is negative and reallocation exceeds the loss. The accounting contribution of the share change is therefore large in all episodes. That the full offsets are the episodes with rising total volume follows from the identity above and is not a separate finding.
+
+\begin{table}[t]
+\caption{Episodes under the main rule (imports for consumption, \RefWindowWord-year reference)}
+\label{tab:episodes}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+ & & Previous & Leader & Leader & & \multicolumn{2}{c}{Split of $D$ (\%)} & \multicolumn{2}{c}{Total change (\%)} \\
+\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Product & Year & leader & share (\%) & fall (\%) & $R$ & Scale & Realloc. & $t$ & $t+1$ \\
+\midrule
+\EpisodeRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Leader share: previous leader's share of reference kilograms. Split of $D$: scale term $-s_0(X-Q)$ and reallocation term $(s_0-s_1)X$ in per cent of the leader's loss $D$, rounded to whole numbers; they add up to 100, and a negative scale term means that total volume rose. Total change in $t$ and $t+1$ is measured against the same \RefWindowWord-year reference; it is not a year-on-year rate. DAP 2024 has no follow-up year in scope (censored). $^{a}$Dropped by the non-overlapping selection.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Looking one year ahead, the picture differs by product (Table~\ref{tab:episodes}, last column). After the full offset of DAP 2021, total DAP quantities in 2022 changed by \EpDTwentyOneTone\% against the 2019--2020 reference. For the 2022 episodes, total quantities in 2023 were above the 2020--2021 reference for urea and potassium chloride and below it for DAP.
+
+As for which origins gained and lost, the data show where registered volume went, not why. For potassium chloride, Russia went from \KtKRussiaTwentyOne{} thousand tonnes in 2021 to \KtKRussiaTwentyThree{} in 2023, while Canada, the largest origin in 2022 and 2023, and Israel rose; Belarus, the largest origin in 2017, registered little in 2022 and none in 2023. For urea, Russia fell to none by 2023, while Bolivia, a neighbouring origin, rose from 2022 to 2024. For DAP, China rose between 2022 and 2024. In 2022, against the 2020--2021 average, the largest increases came from Indonesia and Brazil in urea, Canada and Israel in potassium chloride, and the United States, Lithuania and China in DAP, while Russia fell in all three products. Table~\ref{tab:origins} gives the volumes. The 2022 episodes coincide in time with Russia's invasion of Ukraine; this research brief does not attribute any fall to that event or to sanctions.
+
+These shifts in origin bear on concentration too: lower dependence on the previous leader does not mean lower concentration. For urea, the Herfindahl--Hirschman index of kilograms fell in 2022 and was much higher in 2024 than in 2021; in 2024 Bolivia accounted for \MaxShareUTwentyFour\% of kilograms. For DAP, China was the largest origin in 2024 (Table~\ref{tab:origins}; where origins are pooled, the index is withheld and bounds from the published cells are shown). These figures describe the composition of imports for consumption, not the dependence of domestic consumption.
+
+Unit values moved as well. Aggregate FOB unit values (total FOB over total kilograms) rose in 2022 against 2020--2021 for all three products, most for potassium chloride, by \EpKTwentyTwoUV\% (Tables~\ref{tab:uv} and~\ref{tab:figures}). FOB per kilogram is a unit value, not a homogeneous price. A split of the 2022 change by origin $\times$ national tariff line is computed, with entry and exit terms in the spirit of the treatment of new and disappearing varieties in \citet{Feenstra1994}. It is an accounting identity defined after the episodes were fixed, and its terms are withheld (Table~\ref{tab:uv}): in every episode some origin $\times$ tariff-line groups are pooled by the disclosure control, and the terms, combined with the published cells, would give back the value of single declarations.
+
+\begin{table}[t]
+\caption{Change in aggregate FOB unit value, 2022 against 2020--2021 (USD/kg)}
+\label{tab:uv}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Level} & & \multicolumn{4}{c}{Components of the change} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}
+Product & Ref. & 2022 & Change & Within & Composition & Entries & Exits \\
+\midrule
+\UVRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Groups are origin $\times$ national tariff line. Symmetric decomposition. ``Within'': change in the unit value of groups present in both periods, weighted by their mean kilogram shares; ``Composition'': change in the kilogram shares of those groups, valued at their mean unit values; ``Entries'' and ``Exits'': FOB of groups present only in 2022 or only in the reference, over total kilograms. All values in USD/kg with four decimals. n.p.: withheld by the disclosure control (pooled groups in every row).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Sensitivities}\label{sec:sens}
+
+The headline depends on choices that change it. All variants are published, and the most favourable is not selected (Tables~\ref{tab:sens} and~\ref{tab:variants}, Figure~\ref{fig:ratios}).
+
+The reference period changes which episodes are selected. Against 2021 alone (Table~\ref{tab:variants}, Panel A), the count stays at \SensRefEp{} episodes and \SensRefFull{} full offsets, but the set changes. Urea 2017 and DAP 2020 enter, while DAP 2021 and DAP 2022 drop out, the latter because Russia's 2021 share is below \ThrLeaderDec. The 2022 potassium chloride ratio turns negative, $R=\RefKTwentyTwoR$, because other origins also fell.
+
+The population, by contrast, leaves the selection intact: adding releases from bonded warehouses leaves the set of episodes and their other ratios unchanged (Table~\ref{tab:variants}, Panel C). This stability refers to the selected episodes only: outside them, the 2023 potassium chloride ratio rises. The urea 2022 ratio, \EpUTwentyTwoR{} with imports for consumption alone, is withheld (n.p.) in this variant: it would give back the withheld 2020 urea total with bonded-warehouse releases and, against the total for imports for consumption alone, the quantity of a single bonded-warehouse declaration row.
+
+The thresholds move the count itself. The number of episodes ranges from \SensEpMin{} to \SensEpMax{} across variants, and of full offsets from \SensFullMin{} to \SensFullMax. A leader-share threshold of \ThrLeadLow\% adds potassium chloride 2019 and 2023, both full offsets (Table~\ref{tab:variants}, Panel B). The median $R$ also varies across threshold variants, which select different sets of episodes (Table~\ref{tab:sens}).
+
+The horizon, finally, changes the reading of 2022. Against the same 2020--2021 reference as the 2022 episodes, other origins more than offset Russia's fall in 2023 for urea and potassium chloride ($R=\FixUR$ and \FixKR), and for DAP the ratio stays below one; these ratios are computed from the published cells. One year after 2022, the partial offsets of urea and potassium chloride are therefore not repeated. The 2023 ratios of Table~\ref{tab:variants}, Panel D, and Figure~\ref{fig:horizon} use the moving 2021--2022 reference and are not comparable with the 2022 episodes; they are not episodes either, because Russia's 2021--2022 share was below \ThrLeaderDec, and the DAP fall and ratio on that reference are withheld by the disclosure control.
+
+\begin{table}[t]
+\caption{Episodes and full offsets across the published variants}
+\label{tab:sens}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Variant & Admissible & Episodes & Full offsets & Median $R$ \\
+\midrule
+\SensRows
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Main rule: leader share $\ge$\,\ThrLeader\%, leader fall $\ge$\,\ThrFall\%, \RefWindowWord-year reference, imports for consumption. Each other row changes one element. Admissible out of \NCand{} candidates per variant. n.p.: withheld by the disclosure control (Appendix~\ref{app:disclosure}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_ratios.pdf}
+\caption{Substitution ratio $R$ for every candidate that is an episode in at least one of three variants. Filled markers: episode in that variant; hollow markers: ratio computed but the candidate fails the rule. A missing marker means that $R$ is not defined (the leader did not fall) or is withheld by the disclosure control (urea 2022 with bonded-warehouse releases added, IC04+IC09: n.p.). An arrow at the right edge marks a ratio beyond the axis (DAP 2021, one-year reference: $R=\RefDTwentyOneR$).}
+\label{fig:ratios}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_horizon.pdf}
+\caption{Substitution ratio $R$ under the main rule in 2022 (episodes) and 2023 (candidates that fail the leader-share threshold). The dashed line marks a full offset ($R=1$). DAP 2023 is withheld by the disclosure control.}
+\label{fig:horizon}
+\end{figure}
+
+\keeplines{8\baselineskip}
+\section{Limitations}
+
+The first limitation is that scale is not demand. The scale term measures the change in total registered volume, which moves with prices, planted area, inventories and supply. In 2022, for example, total potassium chloride quantities fell by \EpKTwentyTwoTotalAbs\% while its aggregate FOB unit value rose by \EpKTwentyTwoUV\%. Without a demand counterfactual, neither $R$ nor its split measures compensation as a behavioural response, and the split's shares depend on the valuation convention (Section~\ref{sec:method}).
+
+A second limitation is that the panel compares products, not nutrients. Origins are compared within one product, in kilograms of merchandise. A fall in DAP may be met with other phosphate fertilizers and a fall in urea with other nitrogen fertilizers. That substitution across products is outside the panel, so the total of one product is not the supply of nitrogen, phosphorus or potassium.
+
+Shipment timing is a third. Episodes are annual sums of declarations. A fall can reflect when a few large shipments were declared, inventories or an existing trend, not only a change in sourcing.
+
+The DAP results, moreover, rest on few rows. DAP has \DAPRowsMin{} to \DAPRowsMax{} declaration rows per year. Both full offsets are DAP and rest on few rows in the episode year; in 2024 the previous leader, the United States, had only \DAPUSTwentyFourRows{} rows (Table~\ref{tab:support}). Support is measured in declaration rows: the source publishes no declarant identifier, so how many importers stand behind those rows, and concentration by declarant, are undetermined.
+
+The urea 2019 block has a further cost. The single zero-quantity row that blocks urea 2019 also removes the urea candidates for 2020 and 2021 under the \RefWindowWord-year reference, and no variant repairs it. Applying the rule to the published diagnostic aggregates, which leave that row out, none of the \NBlockedUreaCandWord{} blocked urea candidates would be an episode in any variant (Table~\ref{tab:figures}).
+
+Finally, there is selection. The rule picks a high-share origin and conditions on a large realised fall. The frequency of full offsets describes that selected set, not a population of supply shocks.
+
+\section{Conclusion}
+
+In Paraguay's customs declarations for three fertilizers, a large fall in registered imports from the dominant origin was fully offset by other origins in \NFullWord{} of \NEpWord{} episodes selected by a fixed rule; both are DAP, and in both total volume rose. In an exact split of the leader's loss, the accounting contribution of the share change was large in all \NEpWord{} episodes; by construction, the full offsets are the episodes in which total volume did not fall. In 2022, when Russia was the previous leader for all three products, total volumes fell and the offsets were partial. That reading changes with the reference period and the horizon. Adding releases from bonded warehouses leaves the selected episodes unchanged, and the urea 2022 ratio is then withheld by the disclosure control. One year later, against the same 2020--2021 reference, other origins more than offset Russia's fall for urea and potassium chloride, and by 2024 urea and DAP kilograms were again concentrated, in other origins. The ratio and its split are accounting statements about registered volumes. They do not separate demand from supply and are not a causal estimate of importers' response. A monthly analysis over horizons $t$ to $t+2$, with a counterfactual for total demand, would address the limitations on demand and timing; it is not part of this release.
+
+Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}.
+
+\clearpage
+\bibliographystyle{plainnat}
+{\raggedright
+\bibliography{references}
+\par}
+\clearpage
+
+\appendix
+\section{Disclosure control}\label{app:disclosure}
+
+The released tables do not show the kilograms or FOB value of any cell built from a single declaration row, nor of any other cell from which such a value could be recovered by difference: between imports for consumption alone and with bonded-warehouse releases added, between a year and its months or tariff positions, and between a product total and its origins. Withheld origin cells are pooled, per product-year and per month or position, in a suppressed group, and a few further cells and derived figures are withheld (printed n.p.). These linear identities are checked by exact Gaussian elimination modulo a prime, backed for these tables by an independent check in rational arithmetic.
+
+The non-linear summaries are handled conservatively. The Herfindahl--Hirschman index and the largest-origin share are withheld in every product-year with an origin pooled in the annual table or a withheld total. The terms of the unit-value decomposition are withheld wherever one of its origin $\times$ tariff-line groups is pooled. The three reconstruction attacks identified in an independent check recover nothing from the released tables: decomposition terms combined with the published cells, the largest-origin share combined with the leader's cell, and the index combined with the sum and sum of squares of the pooled origins. This is not an exhaustive proof for non-linear channels. Rows are declaration rows, not declarants: the source has no declarant identifier, so concentration by declarant is undetermined.
+
+\section{Additional tables}
+
+\begin{table}[h]
+\caption{Data coverage, admissibility and support}
+\label{tab:support}
+\begin{threeparttable}
+\small
+\begin{tabular}{lr}
+\toprule
+Item & Value \\
+\midrule
+Months covered, \YFirst--\YLast & \NFiles \\
+Declaration rows for the three products, all operations and regimes & \NRowsSel \\
+Admissible product-years & \NPYAdm{} of \NPY \\
+Urea 2019: rows with a declared zero quantity & \UNineteenRejects \\
+Potassium chloride 2024: rows with repeated keys & \KTwentyFourCollisionRows \\
+Admissible candidates, main rule & \NCandAdm{} of \NCand \\
+Candidates across all \NVariantsWord{} variants & \NCandAll \\
+Episodes kept by the non-overlapping selection & \NNonOverlap \\
+\quad of which full offsets & \NFullNonOverlap \\
+DAP declaration rows per year & \DAPRowsMin--\DAPRowsMax \\
+DAP rows in the episode year, \NDAPEpWord{} DAP episodes & \DAPEpRowsMin--\DAPEpRowsMax \\
+DAP rows in the episode year, 2021 / 2024 & \EpDTwentyOneRows{} / \EpDTwentyFourRows \\
+DAP 2024: rows from the United States (2022--2023 leader) & \DAPUSTwentyFourRows \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Rows are declaration rows, not declarants; except in the first two rows, they are rows under imports for consumption. Blocked product-years are kept and not repaired.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Further figures cited in the text}
+\label{tab:figures}
+\begin{threeparttable}
+\small
+\begin{tabular}{lr}
+\toprule
+Item & Value \\
+\midrule
+\multicolumn{2}{l}{\emph{Split of the leader's loss, main rule}} \\
+Minimum reallocation share of $D$, convention used (\%) & \ReallocShMinTwo \\
+Minimum reallocation share of $D$, reverse convention (\%) & \ReallocShInvMin \\
+Fall in the leader's share, relative to its reference share (\%) & \ShareDropMin--\ShareDropMax \\
+\midrule
+\multicolumn{2}{l}{\emph{Aggregate FOB unit value, 2022 against 2020--2021 (\%)}} \\
+Urea & +\EpUTwentyTwoUV \\
+Potassium chloride & +\EpKTwentyTwoUV \\
+DAP & +\EpDTwentyTwoUV \\
+\midrule
+\multicolumn{2}{l}{\emph{Russia's fall in 2023 against 2021--2022 (\%)}} \\
+Urea & \HzUFall \\
+Potassium chloride & \HzKFall \\
+DAP & \HzDFall \\
+\midrule
+\multicolumn{2}{l}{\emph{Blocked urea candidates, diagnostic aggregates}} \\
+Upper bound on any origin's reference share, 2020 (\%) & \BlkUTwentyUpper \\
+Upper bound on any origin's reference share, 2021 (\%) & \BlkUTwentyOneUpper \\
+Leader-share threshold (\%) & \BlkULeaderThreshold \\
+2020: Bolivia's reference share & \BlkUTwentyShare \\
+2021: Russia's reference share & \BlkUTwentyOneShare \\
+2021: rise in Russia's quantity (\%) & \BlkUTwentyOneRise \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Shares of the loss $D$ as in Table~\ref{tab:episodes}, unrounded. The upper bounds apply with bonded-warehouse releases added in 2020 and 2021, where the product total is withheld; they come from the published cells. The blocked urea candidates are 2019, 2020 and 2021. n.p.: withheld by the disclosure control.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Volumes and concentration by origin (imports for consumption)}
+\label{tab:origins}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+\multicolumn{7}{l}{\emph{Panel A. Thousand tonnes}} \\
+Product & Origin & 2017 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+Potassium chloride & Belarus & \KtKBelarusSeventeen & & \KtKBelarusTwentyTwo & none & \\
+Potassium chloride & Russia & & \KtKRussiaTwentyOne & \KtKRussiaTwentyTwo & \KtKRussiaTwentyThree & \\
+Potassium chloride & Canada & & \KtKCanadaTwentyOne & & \KtKCanadaTwentyThree & \\
+Potassium chloride & Israel & & none & & \KtKIsraelTwentyThree & \\
+Urea & Russia & & \KtURussiaTwentyOne & \KtURussiaTwentyTwo & none & \\
+Urea & Bolivia & & \KtUBoliviaTwentyOne & \KtUBoliviaTwentyTwo & \KtUBoliviaTwentyThree & \KtUBoliviaTwentyFour \\
+DAP & Russia & & \KtDRussiaTwentyOne & \KtDRussiaTwentyTwo & & \\
+DAP & China & & & \KtDChinaTwentyTwo & & \KtDChinaTwentyFour \\
+\midrule
+\multicolumn{7}{l}{\emph{Panel B. Change in 2022 against the 2020--2021 average, thousand tonnes}} \\
+\multicolumn{7}{p{0.58\linewidth}}{\raggedright Russia: $-$\KtURussiaChgTwentyTwo{} (urea), $-$\KtKRussiaChgTwentyTwo{} (potassium chloride), $-$\KtDRussiaChgTwentyTwo{} (DAP). Largest increases, in no particular order: \GainsTwentyTwo.} \\
+\midrule
+\multicolumn{7}{l}{\emph{Panel C. Concentration of kilograms}} \\
+Product & Year & & HHI & & \multicolumn{2}{r}{Largest origin (\%)} \\
+\midrule
+Urea & 2021 & & \HHIUTwentyOne & & \multicolumn{2}{r}{\MaxLeaderUTwentyOne{} \MaxShareUTwentyOne} \\
+Urea & 2022 & & \HHIUTwentyTwo & & \multicolumn{2}{r}{\MaxLeaderUTwentyTwo{} \MaxShareUTwentyTwo} \\
+Urea & 2024 & & \HHIUTwentyFour & & \multicolumn{2}{r}{\MaxLeaderUTwentyFour{} \MaxShareUTwentyFour} \\
+DAP & 2024 & & \HHIDTwentyFour & & \multicolumn{2}{r}{\MaxLeaderDTwentyFour{} \MaxShareDTwentyFour} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Blank: not quoted. ``None'': no published row, with the suppressed group of that product-year below 0.05 thousand tonnes. Panel B: a range, rounded outward, where the origin has no published cell in one of the three years (pooled or absent), with bounds from the published cells; no pooled origin can exceed the origins named. Panel C: HHI bounds from the published cells, because the index is withheld where origins are pooled; largest-origin shares are computed from the published cells, not taken from the withheld summary.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\caption{Substitution ratios in selected variants}
+\label{tab:variants}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Product & Year & Leader share & $R$ & Episode \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel A. One-year reference}} \\
+Urea & 2017 & \RefUSeventeenShare & \RefUSeventeenR & \RefUSeventeenEp \\
+Urea & 2022 & \RefUTwentyTwoShare & \RefUTwentyTwoR & \RefUTwentyTwoEp \\
+Potassium chloride & 2022 & \RefKTwentyTwoShare & \RefKTwentyTwoR & \RefKTwentyTwoEp \\
+DAP & 2018 & \RefDEighteenShare & \RefDEighteenR & \RefDEighteenEp \\
+DAP & 2020 & \RefDTwentyShare & \RefDTwentyR & \RefDTwentyEp \\
+DAP & 2021 & \RefDTwentyOneShare & \RefDTwentyOneR & \RefDTwentyOneEp \\
+DAP & 2022 & \RefDTwentyTwoShare & \RefDTwentyTwoR & \RefDTwentyTwoEp \\
+DAP & 2024 & \RefDTwentyFourShare & \RefDTwentyFourR & \RefDTwentyFourEp \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B. Leader-share threshold \ThrLeadLow\% (leader share in per cent)}} \\
+Potassium chloride & 2019 & \LeadLowKNineteenShare & \LeadLowKNineteenR & yes (\LeadLowKNineteenLeader) \\
+Potassium chloride & 2023 & \LeadLowKTwentyThreeShare & \LeadLowKTwentyThreeR & yes (\LeadLowKTwentyThreeLeader) \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel C. Imports for consumption plus bonded-warehouse releases}} \\
+Urea & 2022 & & \PopUTwentyTwoR & yes \\
+Potassium chloride & 2022 & & \PopKTwentyTwoR & yes \\
+DAP & 2022 & & \PopDTwentyTwoR & yes \\
+Potassium chloride & 2023 & & \PopKTwentyThreeR & no \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel D. Main rule, 2023 against 2021--2022 (horizon)}} \\
+Urea & 2023 & \HzUShare & \HzUR & no \\
+Potassium chloride & 2023 & \HzKShare & \HzKR & no \\
+DAP & 2023 & \HzDShare & \HzDR & no \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \raggedright Leader share as a fraction of reference kilograms, except in Panel B. Panel C: same episodes as the main rule. n.p.: withheld by the disclosure control.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}

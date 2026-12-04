@@ -1,0 +1,5 @@
+# Release run: Python 3.9.6. Versions as documented in the project README.
+pandas==2.3.3
+numpy==2.0.2
+matplotlib==3.9.4
+lxml==6.0.2
