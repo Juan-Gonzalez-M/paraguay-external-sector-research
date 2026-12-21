@@ -2,7 +2,7 @@
 
 This repository is independent research using public data. It is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay or of the Paraguayan State, and it is not sponsored or endorsed by them or by any other institution.
 
-Sections 1 and 2 cover project 45; sections 3 and 4 cover project 03.
+Sections 1 and 2 cover project 45.
 **What is redistributed, and on what terms.** For project 45, no source files
 or individual records are redistributed: neither the customs files nor their
 row-level extraction, nor the UN M49 page or its country names and codes. The downloaders fetch the
@@ -14,9 +14,7 @@ follow-up in `results/seguimiento/`, computed from those tables only), which
 are statistics computed by the author from the DNA files (section 1);
 (b) the author's assignment of customs origin labels to ISO alpha-2 codes
 (`data/ASIGNACION_ORIGEN.csv`; the M49 names and codes are added at run time,
-section 2); and (c) an inventory of file URLs, sizes and SHA-256 hashes. For
-project 03, the central-bank series in section 3 are redistributed under the
-licence quoted there; the FRED series are not. The DNA monthly item-level
+section 2); and (c) an inventory of file URLs, sizes and SHA-256 hashes. The DNA monthly item-level
 files are covered by the open-data licence of the Paraguayan State set in
 Decree 4064 (Annex II), as identified in the official catalogue entry; it
 permits transformation and distribution with attribution (section 1). Please
@@ -146,67 +144,3 @@ The released tables in `results/` pass through `code/suprimir.py`
   holds no copy of the page and none of its names or M49 codes, only the
   ISO alpha-2 codes the author assigned to each label. Cite as:
   *United Nations Statistics Division, M49 standard, accessed 2026-10-12.*
-
-## 3. Exchange-rate and soybean series: Central Bank of Paraguay (project 03)
-
-- **Publisher:** Banco Central del Paraguay (BCP).
-- **Files distributed** in `projects/03-fx-forecast-evaluation/data/derived/`
-  (identity: SHA-256 and row count in the project's `MANIFEST.csv`; values as
-  published, compiled by the author into one file per series):
-  - `tcn_referencial_venta_daily.csv`: daily reference exchange rate, PYG per
-    USD, sell, 2012-08-06 to 2026-08-25, from the annual reference-rate files
-    (<https://www.bcp.gov.py/webapps/web/cotizacion/referencial-fluctuante/anual>).
-  - `usd_prom_venta_monthly.csv`: published monthly average exchange rate,
-    PYG per USD, sell, 2012-09 to 2026-07, from the exchange-rate quotations
-    workbook, sheet *USD Prom*
-    (<https://www.bcp.gov.py/web/institucional/cotizacion-minorista-del-tipo-de-cambio-nominal>).
-    It is a separately published series, not computed from the daily file
-    above; the documentation does not state that both use the same
-    observations, so its difference from the mean of the daily records
-    (`results/official_vs_reconstructed.csv`) is treated as a difference
-    between series, never corrected.
-  - `soja_chicago_monthly.csv`: soybean price (Chicago), USD per tonne,
-    2012-06 to 2026-08, from table 49 of the statistical annex of the
-    economic report (<https://www.bcp.gov.py/web/institucional/anexo-estadistico->).
-- **Retrieval date:** not recorded; the series end on the dates above.
-  Publisher last-update date: unknown.
-- **Terms.** The BCP publishes its data under the «Licencia de Uso de la
-  Información y los Datos Abiertos Públicos propiedad del Estado Paraguayo»
-  (<https://www.bcp.gov.py/es/web/institucional/w/licencia-de-uso-de-la-informaci%C3%B3n-p%C3%BAblica>).
-  It authorizes use, transformation and redistribution of state-owned public
-  data on condition of citing the public source, stating that the content is
-  governed by the licence, citing the date of the last update where known,
-  and not suggesting an official use or sponsorship by the Paraguayan State.
-  The three files above, and the results derived from them in
-  `projects/03-fx-forecast-evaluation/results/`, are governed by that licence.
-  Cite as: *Banco Central del Paraguay, reference exchange rate (daily, sell),
-  monthly average exchange rate USD (sell) and statistical annex table 49,
-  compiled by the author.*
-
-## 4. External control series: FRED (project 03)
-
-- **Series:** Nominal Broad U.S. Dollar Index (`TWEXBGSMTH`, monthly) and the
-  CBOE Volatility Index (`VIXCLS`, daily close, monthly average computed by
-  FRED), from FRED, Federal Reserve Bank of St. Louis
-  (<https://fred.stlouisfed.org/>).
-- **Not redistributed.** The full rebuild (`run_all.sh 03`) runs
-  `code/download_fred.py` by default, which fetches them into
-  `data/cache/` (gitignored) and keeps a file only if its SHA-256 matches the
-  vintage used for the published results (`MANIFEST.csv`). FRED series are
-  revised and extended, so a later download normally differs; the script then
-  stores nothing, and the rebuild skips the two models that use these
-  controls (it never substitutes a different vintage). The panel builder
-  (`code/build_targets.py`) applies the same rule: it uses the cache only if
-  both files match the SHA-256 in `MANIFEST.csv`, and otherwise disables the
-  models with controls and says so. The verification-only mode
-  (`run_all.sh 03 --check`) does not need them.
-- **Scope of a replication without the exact vintage.** No dated archive of
-  the vintage used is recorded, so its recovery is not guaranteed. Without it,
-  3,546 of the 4,500 published predictions are rebuilt (2,178 of the 2,790 in
-  the groups other than the publication-delay sensitivity); the other 954 come
-  from the models with controls. `run_all.sh 03 --check` re-derives targets,
-  recomputes every loss from the saved predictions and re-estimates the
-  availability models without controls, but it does not re-estimate the
-  regressions with controls.
-- **Terms: not verified** for redistribution; the series are used, not
-  redistributed. The VIX is a trademark of Cboe Exchange, Inc.

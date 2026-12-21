@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0 (2026-12-21)
+
+- Project 03 (historical evaluation of PYG/USD forecasting methods) is removed from the repository tree, with its README entry, its reproduction commands in `run_all.sh` and the sections of `DATA_SOURCES.md` that covered it. The repository now contains project 45 only. Project 45 and its results are unchanged. Earlier versions in the history still contain project 03.
+
 ## v1.0.3 (2026-12-04)
 
 - Notes only, projects 03 and 45: references start on a new page and the

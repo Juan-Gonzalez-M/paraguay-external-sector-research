@@ -2,9 +2,7 @@
 # Rebuild the projects of this repository.
 #
 #   ./run_all.sh 45          project 45 from the public sources (below)
-#   ./run_all.sh 03          project 03: full rebuild into its results/_runs/ (see its run_all.sh)
-#   ./run_all.sh 03 --check  project 03: verify the published results without rebuilding
-#   ./run_all.sh             both: project 45, then project 03
+#   ./run_all.sh             same as ./run_all.sh 45
 #
 # Project 45 needs Python 3 (pandas, numpy, matplotlib, lxml), network access and ~16.5 GB of disk, and the
 # 120 DNA files and the M49 page byte-identical to their recorded SHA-256 (otherwise the run stops).
@@ -37,13 +35,8 @@ run_45() {
   echo "Outputs in projects/45-fertilizer-import-substitution/$run"
 }
 
-run_03() {
-  sh "$root/projects/03-fx-forecast-evaluation/run_all.sh" "$@"
-}
-
 case "${1:-all}" in
   45) run_45 ;;
-  03) shift; run_03 "$@" ;;
-  all) run_45; run_03 ;;
-  *) echo "usage: ./run_all.sh [45 | 03 [--check]]" >&2; exit 2 ;;
+  all) run_45 ;;
+  *) echo "usage: ./run_all.sh [45]" >&2; exit 2 ;;
 esac

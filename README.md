@@ -1,33 +1,6 @@
 # Paraguay external sector research
 
-> **Note on the exchange-rate evaluation.** This repository contains no forecast of any future value of the PYG/USD rate. Its 4,500 model-generated values are retrospective forecasts for months that had already been observed (the last is July 2026) and serve only to score methods against outcomes. They are not a projection, expectation or view of the Central Bank of Paraguay or of the author about the exchange rate, and are not investment advice.
-
 > **Preliminary and exploratory research in progress.** Results may change; projects move to their own repositories as they mature. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
-
-**Project 03, historical evaluation of forecasting methods.** In a
-retrospective, paired evaluation of simple econometric methods for the
-Guarani/US dollar rate (90 monthly origins, 2019-01 to 2026-06, one month
-ahead), the definition of the target and the use of the current month's
-daily data matter more than the choice among the models evaluated: for the
-monthly mean of the daily rate, holding the last daily value of the origin month fixed
-gives a root mean squared error of 76.81 PYG per USD, against 110.51 for no
-change in the monthly mean and 103.85 for an autoregression. Each origin
-uses every daily quote of its month, that month's published average (assumed
-available at the origin) and the controls up to the previous month; the
-conservative exercise uses the last daily record of the month, the published
-average up to the previous month and controls up to two months earlier, and
-all exercises use a single retrospective vintage of each series. For the last
-daily record of the month, holding it fixed is no change itself, and for the published monthly
-average, a separately published series, it is smaller; that comparison may also
-reflect differences between the two series, not only averaging. Under
-conservative assumptions on data availability, no alternative evaluated had a
-lower sample RMSE than no change at 4, 5 and 12 months over the full sample (a
-sample ranking, not a test of equivalence; at 12 months every alternative had a
-lower mean absolute error). The one-month advantage of the own-rate rule in that
-exercise reverses with one more month of assumed publication delay. This is an evaluation
-of methods on the current revision of the data with assumed publication lags;
-it is not a forecast, and no forecast of the Guarani is issued. See [the
-project README](projects/03-fx-forecast-evaluation/).
 
 **Main result so far (project 45, descriptive pilot).** Among eligible
 IC04 product-years for three fertilizer products in Paraguayan customs
@@ -63,7 +36,6 @@ labelled as such. The wider research agenda is described in
 
 | Project | Question | Status | In this repository |
 |---|---|---|---|
-| [03 — Historical evaluation of PYG/USD forecasting methods](projects/03-fx-forecast-evaluation/) | Which simple methods would have forecast the monthly Guarani/US dollar rate best, and does the answer depend on which monthly rate is forecast? | in progress (preliminary) | code, central-bank input series, results |
 | [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset the drop in total volume? | in progress (descriptive pilot) | code, aggregate results, Spanish research record |
 | Regional exposure to global financial and oil-supply news | How does Paraguay's response to global monetary and oil-supply news compare with that of eight other South American economies? | in progress | description only |
 | Argentine exchange-rate shocks and cross-border activity | What do visitor-survey margins and trade and price series permit one to say about cross-border shopping and spillovers from Argentine exchange-rate episodes? | in progress | description only |
@@ -99,9 +71,7 @@ terms of its sources have been checked.
 
 ```sh
 ./run_all.sh 45         # project 45: download (~16.5 GB), extract, analyse, verify
-./run_all.sh 03 --check # project 03: verify the published results (no rebuild)
-./run_all.sh 03         # project 03: rebuild into results/_runs/ and compare
-./run_all.sh            # both
+./run_all.sh            # same as ./run_all.sh 45
 ```
 
 Python dependencies (release-run versions) are pinned in
@@ -110,10 +80,7 @@ published CSVs can be checked against each project's `results/SHA256SUMS`.
 Project 45 reproduces only if the 120 downloaded customs CSV files and the M49
 page match the recorded SHA-256 byte for byte; otherwise the run stops. Both are
 downloaded at run time (a local copy with the same hash is accepted); without
-network access and without such copies, project 45 cannot be rebuilt. Project
-03 rebuilds its main result from the included inputs; the 954 predictions of the
-models with controls need the recorded FRED vintage, which may no longer be
-served. See each
+network access and without such copies, project 45 cannot be rebuilt. See each
 project's README for requirements and outputs.
 
 ## Citation and licence
@@ -128,9 +95,7 @@ identified in the official catalogue entry
 (<https://www.datos.gov.py/dataset/portal-de-datos-abiertos-dna-py>), which
 permits transformation and distribution with attribution. Attribution:
 Dirección Nacional de Aduanas (Paraguay), datos abiertos, Nivel Ítem; no
-individual records are reproduced. The central-bank series of project 03
-are distributed under the central bank's open-data licence (see
-[DATA_SOURCES.md](DATA_SOURCES.md)).
+individual records are reproduced (see [DATA_SOURCES.md](DATA_SOURCES.md)).
 Cite with [CITATION.cff](CITATION.cff).
 
 *This repository is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay, of the Paraguayan State or of any other institution, and is not sponsored or endorsed by any of them; it is independent research using public data. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*

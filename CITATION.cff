@@ -6,8 +6,8 @@ authors:
   - family-names: "Gonzalez Masulli"
     given-names: "Juan Manuel"
 repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-external-sector-research"
-version: 1.0.3
-date-released: 2026-12-04
+version: 1.1.0
+date-released: 2026-12-21
 license: MIT
 keywords:
   - Paraguay
@@ -15,5 +15,3 @@ keywords:
   - supplier diversification
   - customs data
   - external shocks
-  - exchange rate forecasting
-  - forecast evaluation
