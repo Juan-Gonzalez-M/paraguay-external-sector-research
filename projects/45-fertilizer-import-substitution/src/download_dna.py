@@ -7,7 +7,7 @@ are checked against data/download/dna_inventory_2015_2024.csv (the vintage retri
 A file whose bytes differ from the inventory is NOT accepted: the publisher may have
 revised it, and the results in this repository refer to the inventoried vintage.
 
-Usage: python3 code/download_dna.py [--only YEAR/MONTH ...]
+Usage: python3 src/download_dna.py [--only YEAR/MONTH ...]
 Existing verified files are skipped, so the script can be re-run after an interruption.
 """
 import argparse, csv, gzip, hashlib, os, sys, time, urllib.request

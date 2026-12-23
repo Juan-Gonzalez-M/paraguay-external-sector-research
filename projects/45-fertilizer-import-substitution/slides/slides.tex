@@ -1,7 +1,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,9pt]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -15,20 +15,26 @@
   pdfproducer={pdfTeX}
 }
 
+% At 9pt, \scriptsize is 6 pt: footer and buttons go up to 7 pt (shared style untouched).
+\setbeamerfont{footline}{size=\footnotesize}
+\setbeamerfont{button}{size=\footnotesize}
+
 \input{../paper/numbers.tex}
 \newcommand{\fig}[1]{\includegraphics{../paper/figures/#1}}
-\newcommand{\src}[1]{\vfill{\scriptsize\color{pubmuted}\raggedright#1\par}}
+\newcommand{\src}[1]{\vfill{\footnotesize\color{pubmuted}\raggedright#1\par}}
 % Source line with a discreet button, bottom right, to an appendix section: \srcgo{target}{A1}{text}.
-\newcommand{\srcgo}[3]{\vfill{\scriptsize\color{pubmuted}\raggedright#3\hfill\smash{\hyperlink{#1}{\beamergotobutton{#2}}}\par}}
-% Return button on the first slide of each appendix section.
-\newcommand{\back}[1]{\vfill{\scriptsize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+\newcommand{\srcgo}[3]{\vfill{\footnotesize\color{pubmuted}\parbox[b]{0.9\linewidth}{\raggedright#3}\hfill\hyperlink{#1}{\beamergotobutton{#2}}\par}}
+% Return button on each appendix slide.
+\newcommand{\back}[1]{\vfill{\footnotesize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+% One statement of a body slide: a short paragraph, spaced from the next.
+\newcommand{\say}[1]{{\raggedright#1\par}\medskip}
 
 \title{When Imports from the Dominant Origin Fall}
 \subtitle{Reallocation and Total Volume in Paraguay's Fertilizer Imports}
 \author{Juan Manuel Gonzalez Masulli}
 \renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
 \institute{Asunción, Paraguay}
-\date{Preliminary Research Brief, November 2026}
+\date{Preliminary Research Brief, December 2026}
 \renewcommand{\pubshorttitle}{Reallocation and total volume in Paraguay's fertilizer imports}
 
 \begin{document}
@@ -36,135 +42,85 @@
 \begin{frame}[plain,noframenumbering]
 \titlepage
 \vfill
-{\scriptsize\color{pubmuted} Preliminary, descriptive pilot; not a causal estimate. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
+{\footnotesize\color{pubmuted} Preliminary, descriptive pilot; not a causal estimate. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
 \end{frame}
 
-\begin{frame}{When imports from the dominant origin fall, do other origins fill the gap?}
-\begin{itemize}
-\item One origin has often supplied most of the kilograms of each fertilizer.
-\item Paraguay takes world prices as given, so the exposure shows up in volumes.
-\item Does a fall at the leader leave a gap in total volume?
-\end{itemize}
-\src{Descriptive accounting on registered declarations; no $p$-values, and the episodes are not independent shocks.}
-\end{frame}
-
-\begin{frame}[label=data]{Customs declarations give \NPYAdm{} usable product-years out of \NPY}
-\begin{itemize}
-\item Item-level customs import declarations: urea, potassium chloride (KCl) and DAP, \YFirst--\YLast.
-\item Unit: product $\times$ country of \emph{origin} $\times$ year, in kilograms of merchandise.
-\item Imports for consumption; urea 2019 and KCl 2024 are blocked by data problems.
-\end{itemize}
-\srcgo{appA1}{A1}{Adding bonded-warehouse releases is a sensitivity. Blocked rows are kept, not repaired.}
+\begin{frame}{When the main supplier's volume falls, other origins do not always fill the gap}
+\say{For urea, potassium chloride (KCl) and diammonium phosphate (DAP), one origin has often supplied a large share of Paraguay's imports.}
+\say{\textbf{Question.} When registered imports from that origin fall, do other origins offset the loss from that origin?}
+\say{\textbf{Answer.} Fully in \NFullWord{} of \NEpWord{} episodes, both DAP. In 2022 only in part; in 2023, against the same reference, more than fully for urea and KCl, not for DAP.}
+\say{\textbf{Beyond Paraguay.} We took the question to \RegTotCountries{} countries with monthly data: purchases fell in most of them, and the data cannot tell whether suppliers were replaced.}
+\src{Descriptive accounting, not causal: a fall may reflect demand, inventories or supply. A full offset is, by construction, total volume not falling.}
 \end{frame}
 
 \begin{frame}[label=rule]{One fixed rule compares other origins' gain with the leader's loss}
-\begin{itemize}
-\item Episode: the previous two years' leader had at least \ThrLeader\% of kilograms and fell at least \ThrFall\%.
-\item $R$: other origins' net change over the leader's loss; $R\ge1$ is a full offset.
-\item The loss splits exactly into scale and reallocation.
-\end{itemize}
-\srcgo{appA2}{A2}{Fixed in writing before the first episode calculation, after a first look at the data; two later data corrections: not a pre-registration.}
+\say{\textbf{Data.} Customs declarations of imports for consumption, \YFirst--\YLast, in kilograms by product, country of origin and year.}
+\say{\textbf{Episode.} The leader of the previous two years had at least \ThrLeader\% of the kilograms and then fell by at least \ThrFall\%.}
+\say{\textbf{Ratio $R$.} Net change of all other origins over the leader's loss. $R=0.5$: half the loss is made up; $R\ge1$: a full offset.}
+\srcgo{appA1}{A1}{\NPYAdm{} of \NPY{} product-years are usable: urea 2019 and KCl 2024 are blocked by data problems. Rule fixed in writing before any episode was computed, after a first look at the data; two data corrections came later: not a pre-registration. Formulas: \hyperlink{appA2}{\underline{A2}}.}
 \end{frame}
 
 \begin{frame}{Russia led all three products in 2020--21; its volumes fell in 2022--23}
 \centering
 \fig{slides_volumes.pdf}
-\src{Kilograms of imports for consumption by origin; others in grey. Triangles: episodes (main rule), listed on the next slide. Blocked years not shown; scales differ.}
+\src{Kilograms of imports for consumption by origin; others in grey. Triangles: episodes under the main rule. Blocked years not shown; scales differ.}
 \end{frame}
 
-\begin{frame}[label=episodes]{Under the convention used, lower share accounts for at least \ReallocShMin\% of the leader's fall}
-\centering\footnotesize
-\begin{tabular}{lllrrrr}
+\begin{frame}[label=episodes]{Other origins fully offset the leader's fall in \NFullWord{} of \NEpWord{} episodes, both DAP}
+\centering\small
+\begin{tabular}{lllrrrrr}
 \toprule
- & & & & \multicolumn{2}{c}{Split of $D$ (\%)} & Total \\
-\cmidrule(lr){5-6}
-Product & Year & Previous leader & $R$ & Scale & Realloc. & change (\%) \\
+ & & Previous & Leader & Leader & & Total & Declaration \\
+Product & Year & leader & share (\%) & fall (\%) & $R$ & change (\%) & rows \\
 \midrule
-\EpisodeRowsShort
+Urea & 2022 & \EpUTwentyTwoLeader & \EpUTwentyTwoShare & \EpUTwentyTwoFall & \EpUTwentyTwoR & \EpUTwentyTwoTotal & \EpUTwentyTwoRows \\
+KCl & 2022 & \EpKTwentyTwoLeader & \EpKTwentyTwoShare & \EpKTwentyTwoFall & \EpKTwentyTwoR & \EpKTwentyTwoTotal & \EpKTwentyTwoRows \\
+DAP & 2018 & \EpDEighteenLeader & \EpDEighteenShare & \EpDEighteenFall & \EpDEighteenR & \EpDEighteenTotal & \EpDEighteenRows \\
+\textbf{DAP} & \textbf{2021} & \EpDTwentyOneLeader & \EpDTwentyOneShare & \EpDTwentyOneFall & \textbf{\EpDTwentyOneR} & \EpDTwentyOneTotal & \EpDTwentyOneRows \\
+DAP & 2022 & \EpDTwentyTwoLeader & \EpDTwentyTwoShare & \EpDTwentyTwoFall & \EpDTwentyTwoR & \EpDTwentyTwoTotal & \EpDTwentyTwoRows \\
+\textbf{DAP} & \textbf{2024} & \EpDTwentyFourLeader & \EpDTwentyFourShare & \EpDTwentyFourFall & \textbf{\EpDTwentyFourR} & \EpDTwentyFourTotal & \EpDTwentyFourRows \\
 \bottomrule
 \end{tabular}
-\srcgo{appA3}{A3}{Full offsets: DAP 2021 and 2024, where total volume rose (negative scale term). The split is an accounting contribution. Total change against the same \RefWindowWord-year reference, not year-on-year. The non-overlapping selection drops DAP 2022 and keeps both full offsets.}
+\srcgo{appA3}{A3}{Bold: full offsets. Total change is against the mean of the two previous years, not year-on-year. Episodes are not independent shocks, so two in six is not a probability; dropping overlapping windows removes DAP 2022 and keeps both full offsets.}
 \end{frame}
 
-\begin{frame}{The episode set depends on the reference period, not on the population}
-\begin{columns}[c]
-\begin{column}{0.64\textwidth}\centering
-\fig{slides_ratios.pdf}
-\end{column}
-\begin{column}{0.34\textwidth}
-\footnotesize
-\begin{itemize}
-\item Against 2021 alone, the KCl 2022 ratio turns negative ($R=\RefKTwentyTwoR$); DAP 2021 and 2022 drop out.
-\item Urea 2017 and DAP 2020 enter instead.
-\item Bonded-warehouse releases: same episodes; urea 2022 ratio withheld.
-\end{itemize}
-\vskip4pt{\scriptsize\color{pubmuted}Hollow: not an episode. Arrow: ratio beyond the axis. No marker: withheld.\par}
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Thresholds move the count from \SensEpMin{} to \SensEpMax{} episodes}
-\begin{columns}[c]
-\begin{column}{0.66\textwidth}\centering\small
-\begin{tabular}{lrrr}
+\begin{frame}[label=later]{By 2023 the gap in total volume had closed for urea and KCl, not for DAP}
+\centering\small
+\begin{tabular}{lrrrrl}
 \toprule
- & & Full & Median \\
-Variant & Episodes & offsets & $R$ \\
+ & \multicolumn{2}{c}{Ratio $R$} & \multicolumn{2}{c}{Total change (\%)} & Largest origin \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Product & 2022 & 2023 & 2022 & 2023 & in 2024 (\% of kg) \\
 \midrule
-\SensRowsShort
+Urea & \EpUTwentyTwoR & \FixUR & \EpUTwentyTwoTotal & \EpUTwentyTwoTone & \MaxLeaderUTwentyFour{} (\MaxShareUTwentyFour) \\
+KCl & \EpKTwentyTwoR & \FixKR & \EpKTwentyTwoTotal & \EpKTwentyTwoTone & blocked year \\
+DAP & \EpDTwentyTwoR & below 1 & \EpDTwentyTwoTotal & \EpDTwentyTwoTone & \MaxLeaderDTwentyFour{} (\MaxShareDTwentyFour) \\
 \bottomrule
 \end{tabular}
-\end{column}
-\begin{column}{0.32\textwidth}
-\small
-\begin{itemize}
-\item Thresholds change the set, the count and the median $R$.
-\item All variants are published; none is chosen as favourable.
-\end{itemize}
-\end{column}
-\end{columns}
-\src{n.p.: withheld by the disclosure control.}
+
+\bigskip
+\begin{minipage}{0.86\textwidth}
+\say{Less dependence on the previous leader need not mean less concentration: by 2024 another origin held most urea and DAP.}
+\end{minipage}
+\src{All ratios and changes against the same 2020--2021 mean, with Russia as the previous leader. Shares describe imports for consumption, not the dependence of domestic consumption.}
 \end{frame}
 
-\begin{frame}[label=offset]{In 2023, other origins more than offset Russia's fall for urea and KCl}
-\begin{columns}[c]
-\begin{column}{0.50\textwidth}\centering
-\fig{slides_horizon.pdf}
-\end{column}
-\begin{column}{0.47\textwidth}
-\small
-\begin{itemize}
-\item Against the 2020--2021 reference of the 2022 episodes: $R=\FixUR$ for urea, \FixKR{} for KCl; below one for DAP.
-\item The chart's 2023 ratios use the moving 2021--2022 reference: not comparable with 2022.
-\end{itemize}
-\end{column}
-\end{columns}
-\srcgo{appA5}{A5}{On the moving reference, 2023 is not an episode: Russia's share was already below \ThrLeader\%.}
+\begin{frame}[label=region]{Did the same happen across the region? Purchases fell in most countries}
+\centering
+\fig{slides_region.pdf}
+
+\begin{minipage}{\textwidth}
+\say{\textbf{No larger fall is detected among the more dependent} on Russia and Belarus (\RegTotB{} points, \RegTotLo{} to \RegTotHi). Nor is their loss of both clear against false dates: \textbf{no evidence on replacement}.}
+\end{minipage}
+\srcgo{appA5}{A5}{\RegTotPairs{} country-product pairs, UN Comtrade. March 2022--February 2023 against the two years before; all ten, \ensuremath{-}\RegFallAll\%; without Brazil, \ensuremath{-}\RegFallExBra\%. The Dominican fall depends on the imputation rule. Right: fully against not dependent; bars, 95\% intervals; grey, range of \RegFalseDates{} false dates.}
 \end{frame}
 
-\begin{frame}[label=limits]{$R$ is an accounting ratio, not a behavioural response}
-\begin{itemize}
-\item Scale is not demand: in 2022 KCl volume fell \EpKTwentyTwoTotalAbs\% while its FOB unit value rose \EpKTwentyTwoUV\%.
-\item Products, not nutrients; annual sums can hinge on a few shipments.
-\item Both full offsets are DAP, which has only \DAPRowsMin--\DAPRowsMax{} declaration rows a year.
-\end{itemize}
-\srcgo{appA4}{A4}{The rule conditions on large falls of high-share origins. The urea 2019 block removes \NBlockedUreaCandWord{} candidates; none would be an episode in any variant.}
-\end{frame}
-
-\begin{frame}{The share change accounts for much of every loss; only two offsets were full}
-\begin{enumerate}
-\item Full offsets in \NFullWord{} of \NEpWord{} episodes, both DAP; by definition, those where total volume did not fall.
-\item The share change accounts for at least \ReallocShMin\% of every loss (accounting, under the convention used).
-\item 2022: partial offsets; 2023, same reference: more than full for urea and KCl.
-\end{enumerate}
-\src{Count, set and ratios change with the rule's choices. Descriptive accounting that does not separate demand from supply; not causal. Next step: a monthly analysis with a counterfactual for total demand. Data, sources and their terms are in the repository \url{https://github.com/Juan-Gonzalez-M/paraguay-external-sector-research}.}
-\end{frame}
-
-\begin{frame}[plain,noframenumbering]
-\titlepage
-\vfill
-{\usebeamerfont{title}\color{pubaccent}Thank you\par}
-\vfill
+\begin{frame}[label=limits]{Follow total volume and the new leader's share together, over more than one year}
+\say{\textbf{What to look at.} An offset can be partial one year and more than full the next, and the replacement can itself become dominant.}
+\say{\textbf{Volume is not demand.} In 2022, against 2020--2021, KCl volume fell \EpKTwentyTwoTotalAbs\% while its FOB value per kilogram rose \EpKTwentyTwoUV\%. $R$ is not a behavioural response.}
+\say{\textbf{The rule matters.} Other thresholds give \SensEpMin{} to \SensEpMax{} episodes and \SensFullMin{} to \SensFullMax{} full offsets.}
+\say{\textbf{Few rows.} DAP has \DAPRowsMin--\DAPRowsMax{} declaration rows a year, and both full offsets are DAP; a few large shipments can decide a year.}
+\srcgo{appA4}{A4}{Products, not nutrients: other nitrogen or phosphate fertilizers are outside the panel. The rule selects large falls of high-share origins. FOB value per kilogram is not a homogeneous price. Data and sources: \url{https://github.com/Juan-Gonzalez-M/paraguay-external-sector-research}.}
 \end{frame}
 
 \appendix
@@ -177,82 +133,77 @@ Variant & Episodes & offsets & $R$ \\
 \end{frame}
 
 \begin{frame}[label=appA1]{A1 · What is counted, and what is blocked or withheld}
-\small
-\begin{itemize}
-\item Population: imports for consumption, declarations under that customs regime, not all physical entries and not ``total imports of Paraguay''. Adding releases from bonded warehouses, which are not treated as equivalent, is a sensitivity. Tables and figures label them IC04 and IC09.
-\item Origin: the country of origin from its own field, mapped through an explicit label-to-code correspondence checked against a standard country classification; the country of provenance is never used as a proxy.
-\item Blocked: urea 2019, by \UNineteenRejects{} row with a declared zero quantity, and KCl 2024, by repeated declaration/item keys. The rows are kept; those years are not used or repaired.
-\item Disclosure control: no kilograms or FOB value of a single declaration row, directly or by difference; withheld cells are pooled or printed n.p.
-\end{itemize}
-\back{data}
+\say{\textbf{Population.} Imports for consumption: declarations under that customs regime, not all physical entries and not ``total imports of Paraguay''.}
+\say{\textbf{Origin.} Country of origin from its own field, checked against a standard classification; the country of provenance is never used.}
+\say{\textbf{Blocked, not repaired.} Urea 2019 (\UNineteenRejects{} row with a declared zero quantity) and KCl 2024 (repeated declaration/item keys). The urea block removes \NBlockedUreaCandWord{} candidates; on the diagnostic aggregates, none would be an episode in any variant (with bonded-warehouse releases, from bounds).}
+\say{\textbf{Withheld (n.p.).} Any value that would reveal a single declaration row, directly or by difference. The source has no declarant identifier, so the number of importers is undetermined.}
+\back{rule}
 \end{frame}
 
-\begin{frame}[label=appA2]{A2 · The rule is a ratio plus an exact split of the leader's loss}
-\footnotesize
+\begin{frame}[label=appA2]{A2 · The ratio and the exact split of the leader's loss}
 For product $p$ and year $t$: $q_o$ is origin $o$'s mean kilograms over $t-2$ and $t-1$, $Q=\sum_o q_o$; $x_o$ its kilograms in $t$, $X=\sum_o x_o$. The leader $\ell$ has the largest $q_o$, chosen before looking at $t$. An episode requires
 \[
 q_\ell/Q\ge\ThrLeaderDec \quad\text{and}\quad (q_\ell-x_\ell)/q_\ell\ge\ThrFall\%.
 \]
-With $D=q_\ell-x_\ell$ and $G=\sum_{o\ne\ell}(x_o-q_o)$, which can be negative, $R=G/D$, not truncated. With $s_0=q_\ell/Q$ and $s_1=x_\ell/X$,
+With $D=q_\ell-x_\ell$, $G=\sum_{o\ne\ell}(x_o-q_o)$, which can be negative, $s_0=q_\ell/Q$ and $s_1=x_\ell/X$,
 \[
-D=\underbrace{-s_0(X-Q)}_{\text{scale}}+\underbrace{(s_0-s_1)X}_{\text{reallocation}},\qquad R=1+\frac{X-Q}{D}.
+R=\frac{G}{D}=1+\frac{X-Q}{D},\qquad D=\underbrace{-s_0(X-Q)}_{\text{scale}}+\underbrace{(s_0-s_1)X}_{\text{reallocation}}.
 \]
-\begin{itemize}
-\item $R\ge1$ is the same event as total volume not falling. The reverse convention, $-s_1(X-Q)+(s_0-s_1)Q$, is also exact.
-\item The reference period and episode rule were fixed in writing before the first episode calculation; two later data corrections (how numbers are read, how origins are mapped) followed. Not a pre-registration.
-\end{itemize}
+$R$ is not truncated. The reverse convention, $-s_1(X-Q)+(s_0-s_1)Q$, is also exact and gives a larger reallocation term whenever total volume fell.
 \back{rule}
 \end{frame}
 
-\begin{frame}[label=appA3]{A3 · Both full offsets are DAP years in which total volume rose}
-\centering\scriptsize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lllrrrrrrr}
+\begin{frame}[label=appA3]{A3 · Lower share: at least \ReallocShMin\% of the leader's loss, under the convention used}
+\centering\small
+\begin{tabular}{lrrrrrr}
 \toprule
- & & Previous & Leader & Leader & & \multicolumn{2}{c}{Split of $D$ (\%)} & \multicolumn{2}{c}{Total change (\%)} \\
-\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-Product & Year & leader & share (\%) & fall (\%) & $R$ & Scale & Realloc. & $t$ & $t+1$ \\
+ & Urea & KCl & DAP & DAP & DAP & DAP \\
+\% of the leader's loss & 2022 & 2022 & 2018 & 2021 & 2022 & 2024 \\
 \midrule
-\EpisodeRowsSlides
+Scale & \EpUTwentyTwoScale & \EpKTwentyTwoScale & \EpDEighteenScale & \EpDTwentyOneScale & \EpDTwentyTwoScale & \EpDTwentyFourScale \\
+Reallocation & \EpUTwentyTwoRealloc & \EpKTwentyTwoRealloc & \EpDEighteenRealloc & \EpDTwentyOneRealloc & \EpDTwentyTwoRealloc & \EpDTwentyFourRealloc \\
+\midrule
+Total change in $t+1$ (\%) & \EpUTwentyTwoTone & \EpKTwentyTwoTone & \EpDEighteenTone & \EpDTwentyOneTone & \EpDTwentyTwoTone & \EpDTwentyFourTone \\
 \bottomrule
 \end{tabular}
-\src{Main rule (imports for consumption, \RefWindowWord-year reference). Leader share: previous leader's share of reference kilograms. Split of $D$: scale term $-s_0(X-Q)$ and reallocation term $(s_0-s_1)X$ in per cent of the leader's loss $D$, rounded; they add up to 100 and depend on this valuation convention (reverse convention: $-s_1(X-Q)$ and $(s_0-s_1)Q$), and a negative scale term means that total volume rose. Total change in $t$ and $t+1$ is measured against the same \RefWindowWord-year reference; it is not a year-on-year rate. DAP 2024 has no follow-up year in scope (censored). $^{a}$Dropped by the non-overlapping selection.}
+\src{Scale: the loss the leader would have had at an unchanged share while total volume changed; negative when total volume rose. Reallocation: the loss from its lower share. Rounded; they add up to 100 and depend on the valuation convention (\hyperlink{appA2}{A2}). An accounting contribution, not a cause. Total change against the episode's own two-year reference. Censored: no follow-up year in scope.}
 \back{episodes}
 \end{frame}
 
-\begin{frame}[label=appA4]{A4 · What the limits mean for the reading}
-\small
-\begin{itemize}
-\item Scale is not demand: total volume moves with prices, planted area, inventories and supply. Without a demand counterfactual, neither $R$ nor its split measures compensation as a behavioural response.
-\item Products, not nutrients: substitution towards other nitrogen or phosphate fertilizers is outside the panel.
-\item Timing and selection: annual sums can hinge on a few large shipments, and the rule conditions on large falls of high-share origins.
-\item Urea 2019 block: one row blocks \NBlockedUreaCandWord{} candidates; set aside, none would be an episode in any variant (with bonded-warehouse releases, from bounds).
-\item Support is counted in declaration rows: the source has no declarant identifier, so concentration by declarant is undetermined.
-\end{itemize}
+\begin{frame}[label=appA4]{A4 · Thresholds move the count from \SensEpMin{} to \SensEpMax{} episodes, and full offsets from \SensFullMin{} to \SensFullMax}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Variant & Episodes & Full offsets & Median $R$ \\
+\midrule
+\SensRowsShort
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.86\textwidth}
+\say{Against the previous year alone, the KCl 2022 ratio turns negative ($R=\RefKTwentyTwoR$): other origins also fell. DAP 2021 and 2022 drop out; urea 2017 and DAP 2020 enter.}
+\end{minipage}
+\src{Main rule: leader share $\ge$\,\ThrLeader\%, fall $\ge$\,\ThrFall\%, two-year reference, imports for consumption (IC04). Each other row changes one element; IC09: releases from bonded warehouses. All variants are published; the most favourable is not selected. n.p.: withheld by the disclosure control.}
 \back{limits}
 \end{frame}
 
-\begin{frame}{A4 · 2022 unit values rose in all three products; the split by group is withheld}
-\centering\scriptsize
-\begin{tabular}{lrrrrrrr}
+\begin{frame}[label=appA5]{A5 · KCl from Belarus fell \RegKFall\%; the effect on total purchases is unknown}
+\centering\small
+\begin{tabular}{llrrr}
 \toprule
- & \multicolumn{2}{c}{Level} & & \multicolumn{4}{c}{Components} \\
-\cmidrule(lr){2-3}\cmidrule(lr){5-8}
-Product & Ref. & 2022 & Change & Within & Comp. & Entries & Exits \\
+Sample & Purchases & Estimate & 95\% interval & False dates \\
 \midrule
-\UVRowsSlides
+Main (\RegTotPairs{} pairs) & total & \RegTotB & \RegTotLo{} to \RegTotHi & \RegTotFMin{} to \RegTotFMax \\
+Main & from Russia and Belarus & \RegSupB & \RegSupLo{} to \RegSupHi & \RegSupFMin{} to \RegSupFMax \\
+With Bolivia & total & \RegBolB & \RegBolLo{} to \RegBolHi & \RegBolFMin{} to \RegBolFMax \\
+With country effects & total & \RegCfeB & \RegCfeLo{} to \RegCfeHi & \\
+Belarus, KCl & total & \RegKTotB & \RegKTotLo{} to \RegKTotHi & \RegKTotFMin{} to \RegKTotFMax \\
+\textbf{Belarus, KCl} & from Belarus & \textbf{\RegKSupB} & \RegKSupLo{} to \RegKSupHi & \RegKSupFMin{} to \RegKSupFMax \\
 \bottomrule
 \end{tabular}
-\src{USD/kg, 2022 against 2020--2021; groups: origin $\times$ tariff line. n.p.: components withheld by the disclosure control (pooled groups in every product). Unit values, not homogeneous prices.}
-\end{frame}
-
-\begin{frame}[t,label=appA5]{A5 · Concentration can reappear in another origin}
-\begin{itemize}
-\item Lower dependence on the previous leader does not mean lower concentration: by 2024 urea kilograms were concentrated again, with \MaxLeaderUTwentyFour{} holding \MaxShareUTwentyFour\% of urea kilograms imported for consumption.
-\item DAP followed the same pattern, with \MaxLeaderDTwentyFour{} the largest origin in 2024.
-\item This describes the composition of imports for consumption, not the dependence of domestic consumption.
-\end{itemize}
-\src{HHI bounds and further shares: appendix of the Research Brief.}
-\back{offset}
+\src{Points of base purchases, fully dependent against not dependent. Product effects, same weight per country, intervals clustered by country; a difference of about \RegDetect{} points would be detected with \RegPower\% probability. The \RegVarN{} other protocol variants: \RegVarMin{} to \RegVarMax; \RegVarAdded{} added later: \RegVarAllMin{} to \RegVarAllMax. Bolivia is out of the main sample: Comtrade estimates nearly all its kilograms from 2022. False dates: lowest and highest estimate at \RegFalseDates{} overlapping dates, 2020--21; Guatemala is missing from the 12 dates in 2020. The Belarus rows (\RegKTotPairs{} pairs) were added after seeing the main result.}
+\back{region}
 \end{frame}
 \backupend
 

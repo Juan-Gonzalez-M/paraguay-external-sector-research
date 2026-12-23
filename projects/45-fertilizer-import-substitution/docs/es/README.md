@@ -6,9 +6,10 @@ a whitespace-only fix and, for this public version, a small number of
 redactions of internal storage paths, internal project identifiers, catalogue
 notes and references to unpublished presentation material. Each redaction is
 marked in place with square brackets ("[... omitida en la versión pública ...]");
-no number, rule, threshold or date was changed. Notes added for the public version (path notes at the top
-of some documents, the addendum note listed below, and two reworded result sentences in
-`RESULTADOS.md` that quote the original wording) are also marked in square brackets
+no rule, threshold or date was changed. In `RESULTADOS.md` some result sentences were reworded and,
+where a figure would have revealed a single declaration row, it was withdrawn or replaced by bounds.
+These changes and the notes added for the public version (path notes at the top
+of some documents and the addendum note listed below) are also marked in brackets
 or as quoted notes. The contract and the addendum
 are hashed by the analysis code; their SHA-256 in the original record were:
 
@@ -24,7 +25,7 @@ environment and are kept as provenance. Current locations:
 
 | Path in the record | Path in this repository |
 |---|---|
-| `codigo/` | `code/` |
+| `codigo/` | `src/` |
 | `datos/` | `data/` |
 | `datos/CORRESPONDENCIA_ORIGEN.csv` | author's assignment in `data/ASIGNACION_ORIGEN.csv`; the full file, with M49 names and codes, is built at run time in `data/download/m49/` (not distributed) |
 | `resultados/analisis_v3/`, `resultados/descomposicion_v1/` | `results/` (aggregate CSVs); a new run writes to `results/_runs/<run>/` |

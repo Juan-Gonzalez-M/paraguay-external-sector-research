@@ -27,6 +27,8 @@ COUNTRY = {"RU": "Russia", "US": "United States", "BR": "Brazil", "BO": "Bolivia
            "ID": "Indonesia", "LT": "Lithuania"}
 WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
+WORDS_REG = {8: "eight", 9: "nine", 10: "ten", 11: "eleven"}
+
 
 def read(name):
     return pd.read_csv(T / name, keep_default_na=False)
@@ -41,7 +43,7 @@ def one(df, **kw):
     return x.iloc[0]
 
 
-# Values withheld by code/suprimir.py (they would show, or give back by difference, the kg or fob of a
+# Values withheld by src/suprimir.py (they would show, or give back by difference, the kg or fob of a
 # single declaration row) are empty in results/ and print as WITHHELD.
 WITHHELD = "n.p."
 
@@ -360,7 +362,7 @@ for hs, p in PROD.items():
     mac(f"Hz{p}Share", num(r.cuota_lider_previa))
 
 # ------------------------------------------------------------------ 2023 against the fixed 2020-2021 reference
-# results/seguimiento/ is written by code/seguimiento_base_fija.py from anual_origen.csv and soporte.csv only.
+# results/seguimiento/ is written by src/seguimiento_base_fija.py from anual_origen.csv and soporte.csv only.
 # Where the leader's 2023 cell is pooled, R is a pair of bounds; it is printed only if both round alike.
 fb = read("seguimiento/seguimiento_2023_base_fija.csv")
 fb["hs6"] = fb.hs6.astype(int)
@@ -388,7 +390,7 @@ ao0 = ao0[ao0.poblacion == "IC04"]
 
 
 def hhi_bounds(hs, y, r):
-    """HHI (kg) where code/suprimir.py withholds it (a product-year with pooled origins): bounds from the
+    """HHI (kg) where src/suprimir.py withholds it (a product-year with pooled origins): bounds from the
     published cells only -- visible origins, the product total and the number of origins. The pooled kg
     S = total - visible is spread over k = origins - visible origins, each at most the leader's kg: the
     minimum puts S/k in each, the maximum fills leader-sized blocks. Nothing beyond the published cells."""
@@ -455,7 +457,7 @@ def kg_origin(hs, y, o):
     if len(x) > 1:
         raise SystemExit("anual_origen.csv has repeated product-year-origin rows")
     if len(x) == 0:
-        # no published row: either no rows or an origin pooled in OTHER_SUPPRESSED (code/suprimir.py);
+        # no published row: either no rows or an origin pooled in OTHER_SUPPRESSED (src/suprimir.py);
         # the note's "none" holds at its precision only if that pooled group is below 0.05 thousand t
         g = a4[(a4.hs6 == hs) & (a4.anio == y) & (a4.origen == "OTHER_SUPPRESSED")].kg
         if g.isna().any() or g.sum() >= 5e4:
@@ -615,6 +617,77 @@ if u20["lider"] != "BO" or u21["lider"] != "RU" or u21["fall"] >= 0:
 mac("BlkUTwentyShare", num(u20["share"]))
 mac("BlkUTwentyOneShare", num(u21["share"]))
 mac("BlkUTwentyOneRise", pct_abs(u21["fall"]))
+
+# ------------------------------------------------------------------ regional comparison (src/region.py)
+rg = read("region/estimates.csv")
+rc = read("region/countries.csv").set_index("area")
+rv = read("region/coverage.csv").set_index("item").value
+REG = {("main", "total"): "RegTot", ("main", "supplier"): "RegSup", ("kcl_belarus", "total"): "RegKTot",
+       ("kcl_belarus", "supplier"): "RegKSup", ("without_brazil", "total"): "RegNoBra",
+       ("with_bolivia", "total"): "RegBol", ("country_effects", "total"): "RegCfe"}
+for (smp, o), m in REG.items():
+    r = one(rg, sample=smp, outcome=o)
+    for col, suf in [("b", "B"), ("lo", "Lo"), ("hi", "Hi"), ("false_min", "FMin"), ("false_mean", "FMean"),
+                     ("false_max", "FMax")]:
+        if not withheld(r[col]):
+            mac(m + suf, pct(r[col], 0, sign=True))
+    mac(m + "Pairs", int(r.pairs))
+    mac(m + "Countries", WORDS_REG[int(r.countries)])
+rmain, rsup, rkt = (one(rg, sample=a, outcome=o) for a, o in [("main", "total"), ("main", "supplier"), ("kcl_belarus", "total")])
+rks = one(rg, sample="kcl_belarus", outcome="supplier")
+mac("RegSupAbs", pct_abs(rsup.b, 0))
+mac("RegSupFMeanAbs", pct_abs(rsup.false_mean, 0))
+mac("RegSupFMinAbs", pct_abs(rsup.false_min, 0))
+mac("RegSupFMaxAbs", pct_abs(rsup.false_max, 0))
+for a, m in [("PRY", "Pry"), ("ARG", "Arg"), ("CHL", "Chl"), ("COL", "Col"), ("BRA", "Bra"), ("ALL_BUT_BRA", "ExBra"), ("ALL", "All")]:
+    mac("RegFall" + m, pct_abs(rc.loc[a, "change_total"], 0))
+    if float(rc.loc[a, "change_total"]) >= 0:
+        raise SystemExit(f"the note says purchases fell in {a}")
+mac("RegFallSupExBra", pct_abs(rc.loc["ALL_BUT_BRA", "change_rus_blr"], 0))
+mac("RegBraShare", pct(float(rc.loc["BRA", "base_kt_year"]) / float(rc.loc["ALL", "base_kt_year"]), 0))
+only = rc.drop(index=["ALL", "ALL_BUT_BRA"]).change_total.astype(float)
+mac("RegNFell", WORDS_REG[int((only < 0).sum())])
+if list(only[only >= 0].index) != ["SLV"]:
+    raise SystemExit("the note names El Salvador as the only country whose purchases rose")
+mac("RegFalseDates", int(rv["false_dates"]))
+mac("RegResponses", int(rv["responses"]))
+mac("RegNoWeight", int(rv["world_rows_without_net_weight"]))
+mac("RegWorldRows", thousands(rv["world_rows"]))
+mac("RegPower", 80)
+mac("RegPriceRowUSD", thousands(50000))  # as in kilograms(), src/region.py
+# Smallest difference detected with 80% power at the 5% level, t(9): (2.262 + 0.883) standard errors, to the nearest 5.
+mac("RegDetect", int(5 * round(100 * (2.262 + 0.883) * (float(rmain.hi) - float(rmain.lo)) / 2 / 2.262 / 5)))
+# Variants of the main calculation: those listed in the protocol, and all of them.
+va = read("region/variants.csv")
+va[["b", "lo", "hi"]] = va[["b", "lo", "hi"]].astype(float)
+vp = va[va.in_protocol.astype(int) == 1]
+mac("RegVarN", WORDS_REG[len(vp)])
+mac("RegVarMin", pct(vp.b.min(), 0, sign=True))
+mac("RegVarMax", pct(vp.b.max(), 0, sign=True))
+mac("RegVarAllMin", pct(va.b.min(), 0, sign=True))
+mac("RegVarAllMax", pct(va.b.max(), 0, sign=True))
+mac("RegVarAdded", {4: "four"}[len(va) - len(vp)])
+if not ((va.lo < 0) & (va.hi > 0)).all():
+    raise SystemExit("the note says every regional variant has zero inside its interval")
+mac("RegTotP", num(rmain.p_wild))
+mac("RegSupP", num(rsup.p_wild))
+ck = read("region/checks.csv").set_index("item").value.astype(float)
+mac("RegPermProd", num(ck.p_permutation_within_product))
+mac("RegPermCty", num(ck.p_permutation_country_baskets))
+mac("RegLooMin", pct(min(ck.leave_one_country_min, ck.leave_one_product_min), 0, sign=True))
+mac("RegLooMax", pct(max(ck.leave_one_country_max, ck.leave_one_product_max), 0, sign=True))
+mac("RegFTwelveMin", pct(ck.false_dates_12_month_base_min, 0, sign=True))
+mac("RegFTwelveMax", pct(ck.false_dates_12_month_base_max, 0, sign=True))
+kb = one(read("region/belarus_kcl.csv"), base_months=12)
+mac("RegKFall", pct_abs(kb.change_blr, 0))
+mac("RegKFallTot", pct_abs(kb.change_total, 0))
+if not (float(rmain.lo) > -.4 and float(rkt.b) < float(rkt.false_min) and float(one(rg, sample="with_bolivia", outcome="total").b)
+        < float(one(rg, sample="with_bolivia", outcome="total").false_min)):
+    raise SystemExit("the note's account of the protocol or of the false dates is out of date")
+inside = lambda r: float(r.false_min) <= float(r.b) <= float(r.false_max)
+if not (inside(rmain) and inside(rsup) and float(rmain.lo) < 0 < float(rmain.hi) and float(rsup.lo) < 0 < float(rsup.hi)
+        and float(rks.b) < float(rks.false_min) and float(rkt.lo) < 0 < float(rkt.hi)):
+    raise SystemExit("the regional reading in the note is out of date")
 
 # ------------------------------------------------------------------ release checks recorded in results/
 par = json.loads((T / "PARITY.json").read_text())

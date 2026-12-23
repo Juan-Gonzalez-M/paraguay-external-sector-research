@@ -3,13 +3,13 @@
 
 Usage: check_release.py NEW_ANALYSIS NEW_DECOMPOSITION [PUBLISHED_DIR]
 
-Runs after the disclosure control (code/suprimir.py), on its output folder (pass it as both
+Runs after the disclosure control (src/suprimir.py), on its output folder (pass it as both
 NEW_ANALYSIS and NEW_DECOMPOSITION), so all 12 published CSVs are compared as published, with the
-same tolerance; the unsuppressed run is checked against the sources by code/verificar.py. It fails if
+same tolerance; the unsuppressed run is checked against the sources by src/verificar.py. It fails if
 - results/SHA256SUMS does not list exactly the 12 expected files, or a published file does not
   match its SHA-256 there;
 - any expected file is missing from the run;
-- any cell differs beyond the parity tolerance of code/check_parity.py (T3: strings, keys,
+- any cell differs beyond the parity tolerance of src/check_parity.py (T3: strings, keys,
   integers and booleans exactly; other numbers within 1e-12 relative or absolute; non-finite
   numbers and rows with a different field count always fail). No column is excluded here.
 Byte identity is reported per file, not forced: the decomposition can differ in the last digit

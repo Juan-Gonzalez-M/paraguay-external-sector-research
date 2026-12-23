@@ -18,6 +18,17 @@ valuation convention used (not a cause; with the reverse convention, scale at th
 share and share change at the reference volume, the minimum is 69.22%); in the four partial offsets the scale term is
 28–55%. *R* ≥ 1 is the same event as total volume not falling.
 
+**Did the same happen across the region?** The question was taken to ten Latin
+American countries with monthly UN Comtrade data (112 country-product pairs).
+Those that relied more on Russia and Belarus did not cut total purchases
+detectably more (+7 points between full and no dependence; 95% interval −19 to
++33), but their loss of those two origins cannot be told apart from usual movements, so
+the comparison **does not inform on replacement**: it neither shows it nor
+rules out an effect. What it shows is a fall in nine of the ten countries (small in the
+Dominican Republic, where it depends on how kilograms are imputed): 8%
+for the ten together, 23% without Brazil (75% of the volume, −3%), 27% in
+Paraguay. See *The regional comparison*.
+
 **This reading depends on choices that change it** (figures from
 `results/candidatos.csv`, `results/candidatos_sensibilidades.csv` and
 `results/episodios.csv`):
@@ -40,7 +51,7 @@ share and share change at the reference volume, the minimum is 69.22%); in the f
   other origins more than offset Russia's 2023 fall for urea and potassium
   chloride (*R* = 1.101 and 1.143), and for DAP the ratio stays below one
   (`results/seguimiento/seguimiento_2023_base_fija.csv`, computed by
-  `code/seguimiento_base_fija.py` from the published aggregates only; where
+  `src/seguimiento_base_fija.py` from the published aggregates only; where
   Russia's 2023 cell is pooled, the file gives bounds). One year after 2022,
   the partial offsets of urea and potassium chloride are therefore not
   repeated. The main-rule candidates for 2023 use the moving 2021–2022
@@ -50,11 +61,11 @@ share and share change at the reference volume, the minimum is 69.22%); in the f
 
 The design is retrospective and descriptive: the contract was fixed after a
 feasibility inspection and two corrections followed preliminary results (see
-below). There is no sampling inference (no p-values or standard errors), and
+below). There is no sampling inference for the episodes (no p-values or standard errors), and
 the episodes are not independent shocks.
 
 When registered imports of a fertilizer product from its dominant origin fall,
-do imports from other origins offset the drop in total volume? This project
+do imports from other origins offset what the dominant origin lost? This project
 answers that question descriptively for three HS6 subheadings that Paraguay
 imports: urea (310210), potassium chloride (310420) and diammonium phosphate,
 DAP (310530). It uses item-level customs declarations published by Paraguay's
@@ -81,14 +92,14 @@ recommends a supplier country.
   kilograms of merchandise (not nutrients). Country of **origin** is taken from
   its own field through an explicit label-to-code assignment by the author
   (`data/ASIGNACION_ORIGEN.csv`, 66 labels → 41 ISO alpha-2 codes). The M49
-  country names and codes are not included: `code/download_m49.py` takes them
+  country names and codes are not included: `src/download_m49.py` takes them
   at run time from the UN M49 page identified by its SHA-256. Country of
   provenance is never used as a proxy.
 - Admissible: 28 of 30 product-years. Urea 2019 is blocked by one row with a
   declared zero quantity; potassium chloride 2024 by two repeated
   declaration/item keys (four rows). Those rows are kept and the affected
   years are not silently repaired.
-- **Disclosure control of the released tables** (`code/suprimir.py`, run by
+- **Disclosure control of the released tables** (`src/suprimir.py`, run by
   `run_all.sh` before `check_release.py`). Threshold: no kilograms or FOB of a
   cell built from a single declaration row are published. Complementary
   suppression: no such value can be recovered by difference between IC04 and
@@ -102,7 +113,7 @@ recommends a supplier country.
   maximum share (`concentracion.csv`, `hhi_*` in the candidate tables) are
   withheld in every product-year with an origin pooled in the annual table or
   a withheld total, and the unit-value decomposition terms wherever a group is
-  pooled (a share is quoted in the research brief only where it is derived from published cells); `code/ataque_divulgacion.py` repeats the three attacks found in the
+  pooled (a share is quoted in the research brief only where it is derived from published cells); `src/ataque_divulgacion.py` repeats the three attacks found in the
   audit (decomposition terms, maximum share with the leader, HHI with sum and
   sum of squares) and stops the run if any recovers a protected cell. This is
   not an exhaustive proof for non-linear channels. Rows are declaration rows, not declarants
@@ -175,7 +186,7 @@ domestic consumption.
 not a mean of annual ratios) in 2022 rose against 2020–2021 by 93.57% (urea),
 180.02% (potassium chloride) and 83.27% (DAP). FOB/kg is a unit value, not a
 homogeneous price. A symmetric decomposition by origin × national tariff line
-is computed (`code/descomponer.py`), but its four terms are withheld in
+is computed (`src/descomponer.py`), but its four terms are withheld in
 `results/descomposicion_valor_unitario.csv` (n.p.): in every episode some
 origin × tariff-line groups are pooled by the disclosure control, and the
 entry and exit terms, with the published cells, gave back single-declaration
@@ -199,6 +210,79 @@ selected.
 The median *R* ranges from 0.244 to 0.986 across threshold variants (0.482
 with a one-year reference; withheld with IC04+IC09). The median accounting ratio
 varies across the tested rules, which can select different sets of episodes.
+
+## The regional comparison
+
+`src/region.py` compares the twelve months from March 2022 with the two years
+before, in Argentina, Brazil, Chile, Colombia, the Dominican Republic, El
+Salvador, Guatemala, Mexico, Panama and Paraguay. A pair is a country and a
+six-digit fertilizer product. The change in total purchases is regressed on the
+share of Russia and Belarus in the base, with product effects and the same
+weight for every country, split across its products by volume; intervals are clustered by country. The same
+calculation at 15 false dates (January 2020 to March 2021) shows what is usual.
+
+| Sample | Purchases | Estimate (points) | 95% interval | False dates |
+|---|---|---:|---:|---:|
+| Main (112 pairs) | total | +7 | −19 to +33 | −17 to +16 |
+| Main | from Russia and Belarus | −28 | −62 to +7 | −38 to −9 |
+| Without Brazil | total | +5 | −18 to +27 | −18 to +18 |
+| With Bolivia | total | −33 | −99 to +34 | +8 to +37 |
+| With country effects | total | −10 | −50 to +29 | |
+| Belarus, potassium chloride | total | −15 | −143 to +113 | +25 to +325 |
+| Belarus, potassium chloride | from Belarus | −97 | −116 to −78 | −83 to +1 |
+
+- With the standard error estimated here, a difference of about 35 points would
+  be detected with 80% probability (an approximation made after estimating:
+  t(9) quantiles, `paper/make_numbers.py`); the protocol expected 40 to 50.
+- Guatemala is missing from the false dates of 2020 (12 of the 15), and from
+  those of 2019 with a one-year base, because Comtrade has only January for it
+  in 2018. The 2022 estimate without Guatemala is within the range given below
+  for leaving out one country.
+- The other eight variants in the protocol run from −8 to +24 points and four
+  added later from −14 to +36, all with zero inside the interval
+  (`results/region/variants.csv`). The highest leave out every pair with imputed
+  kilograms, which drops most pairs.
+- The protocol's other checks are in `results/region/checks.csv`: permutation
+  *p*-values of 0.567 and 0.606, +2 to +18 points when one country or one
+  product is left out, and −47 to +34 at false dates from January 2019 with a
+  one-year base.
+- A pair enters with an average of at least five thousand tonnes a year over the 24 base
+  months and purchases in at least 12 of them, for products with at least three
+  countries.
+- A missing net weight takes the alternative quantity when it is in kilograms;
+  if that is missing too, the value over the median unit value of the same
+  six-digit code and month, computed from the world totals with a reported weight,
+  without Bolivia (the code's median across months if the month has none).
+  Weights whose unit value is more than four times away from that median are
+  replaced in the same way, only in rows above USD 50,000 (`src/region.py`); the
+  written protocol did not mention that threshold. The fall in the Dominican
+  Republic is small and depends on this reference: with one median per code
+  for all months it is about zero (its sign depends on how that median is taken),
+  and the other eight falls remain.
+- Superphosphates (`310311` and `310319`) count as one product. The query does not
+  ask for `310310`, the code of the older classification that only Mexico used,
+  until December 2020. In the main sample that pair could not have reached the 12
+  months of purchases; the effect on the false dates was not checked.
+- Bolivia is out of the main sample because Comtrade estimates nearly all its
+  kilograms from 2022; with it, the estimate is below every false date, with
+  zero inside a wide interval. The same holds for the Belarus total, which
+  rests on 10 pairs.
+- Purchases fell in nine of the ten countries; El Salvador is the exception, and
+  the small fall in the Dominican Republic depends on how kilograms are imputed.
+  The ten together bought 8% less, and 23% less without Brazil.
+- In potassium chloride, purchases from Belarus fell 69% against the year
+  before, and the loss grew with previous dependence, by more than at any false
+  date (`results/region/belarus_kcl.csv`); whether their total purchases fell for that reason cannot be said.
+- The main calculation, the false dates and the variants were written down
+  before estimating, when some 2022 results for Paraguay and the yearly
+  kilograms of each country were already known. The interval for the supplier,
+  the Belarus rows, the country totals and four variants were added afterwards.
+- The protocol would have read an interval that leaves out −40 points, as this
+  one does, as ruling out a large effect. That reading was dropped after seeing
+  the results. The protocol called the test uninformative on replacement only if
+  the supplier's estimate was near zero; it is −28, and calling it uninformative
+  because the false dates give similar values is a criterion adopted after
+  estimating.
 
 ## Limitations
 
@@ -236,17 +320,16 @@ varies across the tested rules, which can select different sets of episodes.
 
 ## Validation
 
-A separate verifier written by the same author (`code/verificar.py`: decimal
+A separate verifier written by the same author (`src/verificar.py`: decimal
 arithmetic from the original fields, no imports from the extraction or
 analysis code; pandas is used only to parse the M49 page) rebuilds
 support, country-year sums, HHI, previous leaders and the 168 candidates of the
 seven variants: 48,094 assertions pass (many repeated per row; they are not
-48,094 independent economic tests). Unit tests: `code/test_45.py`.
-I used AI tools to help write and review the code, and verified the reported results against scripted outputs.
+48,094 independent economic tests). Unit tests: `src/test_45.py`.
 
-For this release, the published results were regenerated from a fresh
+For the first public release, the published results were regenerated from a fresh
 download of the 120 public files and compared with the original run under
-tolerances written before running (see `code/check_parity.py` and
+tolerances written before running (see `src/check_parity.py` and
 `results/PARITY.json`). All checks pass: the plain-text SHA-256 of the 120
 files matches the original inventory; the regenerated row-level extraction
 reproduces the original SHA-256 once the two path/compression columns are
@@ -268,10 +351,10 @@ them has changed at the publisher, the run stops and nothing is rebuilt.
 Neither is included here: both are downloaded at run time. A local copy is
 accepted only if its SHA-256 matches (`data/download/m49/<sha256>.html` for
 the M49 page). Without network access and without such a copy,
-`code/download_m49.py` stops with `M49 DOWNLOAD FAILED`, because the origin
+`src/download_m49.py` stops with `M49 DOWNLOAD FAILED`, because the origin
 correspondence (`data/download/m49/CORRESPONDENCIA_ORIGEN.csv`, M49 names and
 codes for the author's assignment) is built from that page and checked by
-`code/verificar.py`.
+`src/verificar.py`.
 
 Requires Python 3 with pandas, numpy, matplotlib and lxml (release run:
 Python 3.9.6, pandas 2.3.3, numpy 2.0.2, matplotlib 3.9.4, lxml 6.0.2; pinned in
@@ -280,15 +363,52 @@ disk and network access. From the repository root, `./run_all.sh` downloads
 and verifies the raw files (identity is the SHA-256 of the plain CSV, checked
 against `data/download/dna_inventory_2015_2024.csv`; a revised file is
 rejected, not accepted), then extracts, analyses, verifies and decomposes into
-`results/_runs/`, and finally runs `code/check_release.py`, which fails unless
+`results/_runs/`, and finally runs `src/check_release.py`, which fails unless
 all 12 CSVs listed in `results/SHA256SUMS` are present in the run and equal to
 the published ones within the parity tolerance. The row-level extraction (`filas_seleccionadas.csv`) is
 regenerated by that run and is not distributed in this repository; the
 aggregate outputs are in `results/`. `run_all.sh` rebuilds and verifies the
-results; the comparison with the original run (`code/check_parity.py`) also
+results; the comparison with the original run (`src/check_parity.py`) also
 needs the original reference outputs, which are not part of this repository.
 Both downloaders require the exact inventoried vintages: if the DNA or the UN
 revises a file, the run stops rather than silently using new content.
+
+**Regional comparison.** With the 192 Comtrade responses in place (next
+section), `./run_all.sh 45-region` runs `src/region.py`, which checks each response against
+`data/download/comtrade_inventory.csv` (hash of the data rows) and compares the
+estimates with `results/region/`. It is separate from `./run_all.sh 45` because
+Comtrade revises its data: a new download may differ from the inventoried one
+(23 December 2026), and the run then stops. The figures, tables and documents
+do not need these data: they are built from `results/region/`.
+
+### Obtaining the Comtrade data
+
+The responses are not in the repository, and neither is a program to download
+them: Comtrade's pages differ on redistribution and automated downloading (see
+[DATA_SOURCES.md](../../DATA_SOURCES.md), section 3). To repeat the comparison:
+
+1. Read the current terms: [re-dissemination](https://uncomtrade.org/docs/re-dissemination-of-data/),
+   [data use](https://uncomtrade.org/docs/policy-on-comtrade-data-use/) and
+   [licence](https://comtrade.un.org/en/license-agreement). The database is at
+   <https://comtradeplus.un.org>.
+2. The data came from its public preview service, which needs no account and
+   limits the rows per request (none of the responses used reaches the limit):
+   `https://comtradeapi.un.org/public/v1/preview/C/M/HS`, with these parameters:
+
+   | Parameter | Value |
+   |---|---|
+   | `reporterCode` | group 1: `600,76,32,68,152,170`; group 2: `484,320,222,214,591` |
+   | `period` | one month, `201801` to `202512` |
+   | `flowCode` | `M` |
+   | `partnerCode` | `0,643,112,156` (world, Russia, Belarus, China) |
+   | `cmdCode` | `310210,310221,310230,310240,310280,310290,310311,310319,310420,310430,310490,310510,310520,310530,310540,310551,310559,310560,310590` |
+   | `partner2Code`, `motCode`, `customsCode` | `0`, `0`, `C00` |
+
+3. Save each response unchanged as `<month>_g<group>.json` (`201801_g1.json`,
+   `201801_g2.json`, ...), one file per month and group, 192 in all. Put them in
+   `data/download/raw/comtrade/`, which Git ignores, or in any folder whose
+   absolute path is in the variable `COMTRADE_DIR`.
+4. Run `./run_all.sh 45-region` from the repository root.
 
 ## Research Brief and slides
 
@@ -301,17 +421,20 @@ matplotlib, latexmk and a TeX distribution with Beamer). The script first
 checks `results/SHA256SUMS`, then writes `paper/numbers.tex` and
 `paper/figures/` with `paper/make_numbers.py` and `paper/make_figures.py`,
 and fails on undefined references or citations and on overfull or underfull
-boxes; no number is typed by hand in the `.tex` sources. `./run_all.sh` runs
-this step at the end when latexmk is available and skips it otherwise.
+boxes. Results in the `.tex` sources come from `paper/numbers.tex`; rule
+parameters and the values of the written protocol are typed. The figures of
+ratios and of the 2023 horizon are drawn too, although the short versions no
+longer include them. `./run_all.sh` runs this step at the end when latexmk is available and skips it otherwise.
 
 ## Files
 
-- `code/` — downloaders (`download_dna.py`, `download_m49.py`), extraction
+- `src/` — downloaders (`download_dna.py`, `download_m49.py`), extraction
   (`extraer.py`), analysis (`analizar.py`), verifier (`verificar.py`),
   unit-value decomposition (`descomponer.py`), tests, parity check against
   the original run (`check_parity.py`), release check (`check_release.py`) and
   the 2023 follow-up against 2020–2021 from the published aggregates
-  (`seguimiento_base_fija.py`; `--check` recomputes it). Code
+  (`seguimiento_base_fija.py`; `--check` recomputes it), and the regional
+  comparison (`region.py`). Code
   identifiers and output column names are in Spanish, as in the original run.
 - `data/` — origin correspondence and the download inventory.
 - `docs/es/` — original Spanish contract, addendum, incidents, methodology,
@@ -321,7 +444,7 @@ this step at the end when latexmk is available and skips it otherwise.
   log is byte-identical; see `docs/es/README.md` and `CHANGELOG.md`).
 - `results/` — aggregate outputs of analysis v3 and the decomposition, with
   their SHA-256 in `results/SHA256SUMS` (check with `shasum -a 256 -c SHA256SUMS`
-  from `results/`; `code/verificar.py` also asserts it). The
+  from `results/`; `src/verificar.py` also asserts it). The
   annual, monthly and tariff-line tables (`anual_origen.csv`,
   `mensual_origen.csv`, `composicion_posicion.csv`) also cover the two blocked
   product-years (urea 2019, potassium chloride 2024; the latter includes the
@@ -330,4 +453,5 @@ this step at the end when latexmk is available and skips it otherwise.
   declaration row shows its kilograms or FOB (see the disclosure control);
   row counts are published. `results/seguimiento/` holds the 2023 follow-up
   against the fixed 2020–2021 reference, derived from those published tables
-  only, with its own `SHA256SUMS`.
+  only, with its own `SHA256SUMS`. `results/region/` holds the regional
+  estimates and country totals, also with its own `SHA256SUMS`.

@@ -1,10 +1,12 @@
 # Common figure style of the public notes and slides (copy per repository; no paths outside it).
-# Fonts: Computer Modern shipped with matplotlib, close to the Latin Modern of the text.
+# Fonts: STIX (text and mathtext), shipped with matplotlib. It has the accented letters of the text (the
+# i-acute of guaranies), which matplotlib's cmr10 lacks; usetex is not used because the basic TeX
+# distribution lacks type1cm. All figures use this one font.
 # Figures are drawn at their printed size and included without scaling, so 9 pt here is 9 pt on the page.
 # Colours: Okabe-Ito colour-blind-safe palette.
 font.family          : serif
-font.serif           : cmr10, DejaVu Serif
-mathtext.fontset     : cm
+font.serif           : STIXGeneral, DejaVu Serif
+mathtext.fontset     : stix
 axes.formatter.use_mathtext : True
 axes.unicode_minus   : True
 font.size            : 9.5

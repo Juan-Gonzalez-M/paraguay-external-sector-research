@@ -148,7 +148,7 @@ class ReadmeNumbers(unittest.TestCase):
         self.assertTrue(self.missing('R = 0.4781', values))  # a value not in numbers.tex is caught
 
 class Disclosure(unittest.TestCase):
-    """Disclosure control of results/ (code/suprimir.py): no kg or fob of a single declaration row is
+    """Disclosure control of results/ (src/suprimir.py): no kg or fob of a single declaration row is
     published, directly or as the difference of two published figures. Row counts (filas) are
     published for every cell, so each difference below is recomputed with its kg and its row count;
     a difference that is computable in kg must not cover exactly one declaration row."""
@@ -252,7 +252,7 @@ class Disclosure(unittest.TestCase):
 
 
 class DisclosureAttack(unittest.TestCase):
-    """Negative control (code/ataque_divulgacion.py): the audit's three attacks on results/ -- the
+    """Negative control (src/ataque_divulgacion.py): the audit's three attacks on results/ -- the
     decomposition terms with the position and annual cells, the maximum share with the leader's cell, and
     the HHI with the sum and sum of squares of the hidden origins -- must not give back a protected cell
     to the output precision. The unsuppressed input is only the oracle; it is not versioned, so the
@@ -298,7 +298,7 @@ class DisclosureAttack(unittest.TestCase):
             if r['entrada_grupos'] == '': self.assertEqual(r['dentro_grupos'] + r['composicion_comunes'] + r['salida_grupos'] + r['residuo'], '')
 
 class FixedBaseFollowUp(unittest.TestCase):
-    """results/seguimiento/ (code/seguimiento_base_fija.py): the 2023 follow-up against the fixed 2020-2021
+    """results/seguimiento/ (src/seguimiento_base_fija.py): the 2023 follow-up against the fixed 2020-2021
     reference is recomputed from the published anual_origen.csv and soporte.csv and must equal the published
     file byte for byte and its SHA-256; where the leader's 2023 cell is published, both bounds coincide."""
     def test_published_follow_up_is_reproduced(self):

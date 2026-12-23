@@ -37,7 +37,7 @@ does not identify):
     composicion_posicion.csv (the entering and exiting terms add linear equations on those cells and the
     within and composition terms non-linear ones). Only the published totals, unit values and group
     counts remain.
- 5. Negative control: code/ataque_divulgacion.py repeats the audit's three attacks (decomposition,
+ 5. Negative control: src/ataque_divulgacion.py repeats the audit's three attacks (decomposition,
     maximum share with the leader, HHI with sum and sum of squares) on the output; any recovery stops the
     run. This is not an exhaustive search of non-linear channels; see DATA_SOURCES.md.
 """

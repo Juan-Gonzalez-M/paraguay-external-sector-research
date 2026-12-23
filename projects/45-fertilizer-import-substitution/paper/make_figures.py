@@ -179,9 +179,50 @@ def fig_horizon(size, name, compact=False):
     save(fig, name, typo_minus=compact)
 
 
+# (4) Regional comparison: change by country, and the two slopes with the range of the false dates ----------
+def fig_region(size, name, compact=False):
+    c = read("region/countries.csv")
+    c["ch"] = 100 * c.change_total.astype(float)
+    names = {"PRY": "Paraguay", "ARG": "Argentina", "CHL": "Chile", "COL": "Colombia", "GTM": "Guatemala", "MEX": "Mexico",
+             "PAN": "Panama", "DOM": "Dominican Rep.", "BRA": "Brazil", "SLV": "El Salvador"}
+    d = c[c.area.isin(names)].sort_values("ch")
+    e = read("region/estimates.csv")
+    e = e[e["sample"] == "main"].set_index("outcome")
+    fig, (a, b) = plt.subplots(1, 2, figsize=size, gridspec_kw={"width_ratios": [1, 1.15]})
+    a.barh(range(len(d)), d.ch, color=[BLUE if i == "PRY" else "#B0B0B0" for i in d.area], height=0.7)
+    a.set_yticks(range(len(d)))
+    a.set_yticklabels([names[i] for i in d.area])
+    a.invert_yaxis()
+    a.axvline(0, color=INK, lw=0.8)
+    a.set_xlim(-32, 24)
+    a.set_xticks([-30, -20, -10, 0, 10, 20])
+    a.set_xlabel("Change in total purchases (%)")
+    a.set_title("By country")
+    a.grid(axis="y", visible=False)
+    for i, (o, lab) in enumerate([("total", "Total\npurchases"), ("supplier", "From Russia\nand Belarus")]):
+        v = {k: 100 * float(e.loc[o, k]) for k in ("b", "lo", "hi", "false_min", "false_max")}
+        b.barh(i, v["false_max"] - v["false_min"], left=v["false_min"], height=0.42, color="#D9D9D9",
+               label="range of the false dates" if i == 0 else None)
+        b.errorbar(v["b"], i, xerr=[[v["b"] - v["lo"]], [v["hi"] - v["b"]]], fmt="o", ms=5, color=BLUE, capsize=3, lw=1.3,
+                   label="2022, with 95% interval" if i == 0 else None)
+    b.set_yticks([0, 1])
+    b.set_yticklabels(["Total\npurchases", "From Russia\nand Belarus"])
+    b.set_ylim(1.6, -0.6)
+    b.set_xlim(-70, 40)
+    b.axvline(0, color=INK, lw=0.8)
+    b.set_xlabel("Full minus no dependence (points)" if compact else "Fully against not dependent (points)")
+    b.set_title("By supplier dependence" if compact else "By dependence on Russia and Belarus")
+    b.grid(axis="y", visible=False)
+    h, lab = b.get_legend_handles_labels()
+    if not compact:  # the slide explains the marks in its source line
+        fig.legend(h, lab, loc="outside lower right", ncol=2, handletextpad=0.5, columnspacing=1.2)
+    save(fig, name, typo_minus=compact)
+
+
 fig_volumes((FULL, 2.7), "fig_volumes.pdf")
 fig_ratios((HALF, 3.0), "fig_ratios.pdf")
 fig_horizon((HALF, 2.3), "fig_horizon.pdf")
+fig_region((FULL, 2.55), "fig_region.pdf")
 # Slides: sans-serif type (Computer Modern Sans, as Beamer's text), larger size, compact labels.
 SLIDE_RC = {"font.family": "sans-serif", "font.sans-serif": ["cmss10", "DejaVu Sans"],
             "mathtext.fontset": "stixsans", "axes.unicode_minus": False, "axes.formatter.use_mathtext": False,
@@ -194,4 +235,5 @@ with plt.rc_context(SLIDE_RC):
                          "ytick.labelsize": 11, "legend.fontsize": 10.5}):
         fig_ratios((3.45, 2.6), "slides_ratios.pdf", compact=True)
     fig_horizon((2.7, 2.2), "slides_horizon.pdf", compact=True)
+    fig_region((5.4, 1.95), "slides_region.pdf", compact=True)
 print(f"wrote figures to {F}")

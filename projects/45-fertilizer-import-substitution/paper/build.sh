@@ -16,6 +16,7 @@ logdir="$(cd "$logdir" && pwd)"  # absolute: build() changes directory before wr
 if [ "$#" -ge 1 ]; then echo "paper/build.sh takes no arguments (it builds from results/)" >&2; exit 2; fi
 ( cd "$proj/results" && shasum -a 256 -c SHA256SUMS ) || { echo "results/ differs from results/SHA256SUMS" >&2; exit 1; }
 ( cd "$proj/results/seguimiento" && shasum -a 256 -c SHA256SUMS ) || { echo "results/seguimiento/ differs from its SHA256SUMS" >&2; exit 1; }
+( cd "$proj/results/region" && shasum -a 256 -c SHA256SUMS ) || { echo "results/region/ differs from its SHA256SUMS" >&2; exit 1; }
 python3 "$here/make_numbers.py" "$proj/results"
 python3 "$here/make_figures.py" "$proj/results"
 

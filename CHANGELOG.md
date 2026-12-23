@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.0 (2026-12-23)
+
+- Regional comparison added to project 45. `src/region.py` takes the question to ten Latin American countries with monthly UN Comtrade data (`results/region/`, `./run_all.sh 45-region`). Purchases fell in nine of the ten countries (the small fall in the Dominican Republic depends on how kilograms are imputed); the comparison does not inform on whether suppliers were replaced. The Brief has a new section, figure and appendix, and the slides a main and an appendix slide.
+- The Comtrade data are not distributed and there is no program that downloads them; the project README gives the address, the query and the steps, and `DATA_SOURCES.md` the terms as read.
+- Research Brief and slides replaced by shorter versions (Brief: 8 pages, of which 2 are appendix; slides: 14 pages with the title, a divider and 5 of appendix). The tables of unit values, coverage, volumes by origin, ratios by variant and further figures, the figures of ratios and of the 2023 horizon, and the slides on unit values and concentration are no longer in them; the data behind them remain in `results/`. No result for Paraguay changed. The longer versions remain in the Git history.
+- The question now says what is measured: how far other origins offset the loss of the dominant origin, not the drop in total volume.
+- Wording corrected in one slide, the root README and the Spanish research record, which now says that some figures were withdrawn or replaced by bounds. No number changed.
+- Layout: `code/` renamed to `src/`, and the root README with standard section headings. Earlier entries below keep the old paths. The tables for Paraguay in `results/` are byte-identical (`SHA256SUMS` unchanged).
+
 ## v1.1.0 (2026-12-21)
 
 - Project 03 (historical evaluation of PYG/USD forecasting methods) is removed from the repository tree, with its README entry, its reproduction commands in `run_all.sh` and the sections of `DATA_SOURCES.md` that covered it. The repository now contains project 45 only. Project 45 and its results are unchanged. Earlier versions in the history still contain project 03.

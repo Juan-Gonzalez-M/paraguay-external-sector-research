@@ -1,6 +1,6 @@
 # Validación técnica y estado de revisión
 
-> Nota de la versión pública: las rutas de este documento (`codigo/`, `datos/`, `resultados/...`) son las del entorno original. En este repositorio: `code/`, `data/`, `results/` (tablas agregadas) y `results/_runs/<corrida>/` (corridas nuevas). Véase `README.md` de esta carpeta.
+> Nota de la versión pública: las rutas de este documento (`codigo/`, `datos/`, `resultados/...`) son las del entorno original. En este repositorio: `src/`, `data/`, `results/` (tablas agregadas) y `results/_runs/<corrida>/` (corridas nuevas). Véase `README.md` de esta carpeta.
 
 **PASS técnico para el alcance descriptivo declarado.** Autor y verificador son la misma persona: no se afirma revisión independiente ni certificación. Este documento registra comprobaciones, no sustituye una revisión económica independiente.
 
@@ -13,7 +13,7 @@
 - Relectura de seis coordenadas de cuatro CSV originales: ejemplos de cada producto, cantidad cero, colisión y observación 2024. Todos los campos JSON coinciden exactamente con las filas originales. La trazabilidad de otras filas queda por hash/archivo/ordinal, no como cotejo humano exhaustivo.
 - Se detectan y excluyen dos producto-años: urea 2019 por una cantidad cero y cloruro de potasio 2024 por dos claves repetidas, cuatro filas. Los 28 restantes son admisibles; los candidatos que requieren años bloqueados se excluyen. Los cinco episodios sin superposición siguen la regla cronológica sin eliminar filas del listado completo de seis.
 - La identidad de descomposición de valor unitario reproduce los seis cambios con residuo absoluto menor a 10⁻²⁰. Esto valida álgebra, no una interpretación como inflación pura.
-- Tres pruebas focales de gramática numérica y códigos HS pasan. [Frase omitida en la versión pública: pruebas de herramientas internas de investigación, no incluidas en este repositorio. Las pruebas de `code/test_45.py` se ampliaron después; véase `CHANGELOG.md`.]
+- Tres pruebas focales de gramática numérica y códigos HS pasan. [Frase omitida en la versión pública: pruebas de herramientas internas de investigación, no incluidas en este repositorio. Las pruebas de `src/test_45.py` se ampliaron después; véase `CHANGELOG.md`.]
 
 ## Reproducción de las comprobaciones
 

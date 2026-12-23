@@ -2,10 +2,10 @@
 
 This repository is independent research using public data. It is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay or of the Paraguayan State, and it is not sponsored or endorsed by them or by any other institution.
 
-Sections 1 and 2 cover project 45.
+The three sections below cover project 45.
 **What is redistributed, and on what terms.** For project 45, no source files
 or individual records are redistributed: neither the customs files nor their
-row-level extraction, nor the UN M49 page or its country names and codes. The downloaders fetch the
+row-level extraction, nor the UN M49 page or its country names and codes. The downloaders of sections 1 and 2 fetch the
 source files from the publishers at run time and verify their SHA-256 (a local
 copy with the same hash is accepted). The repository distributes only
 (a) aggregate, disclosure-controlled tables by product, year and origin
@@ -14,7 +14,8 @@ follow-up in `results/seguimiento/`, computed from those tables only), which
 are statistics computed by the author from the DNA files (section 1);
 (b) the author's assignment of customs origin labels to ISO alpha-2 codes
 (`data/ASIGNACION_ORIGEN.csv`; the M49 names and codes are added at run time,
-section 2); and (c) an inventory of file URLs, sizes and SHA-256 hashes. The DNA monthly item-level
+section 2); (c) the regional estimates and country totals computed by the author from
+UN Comtrade (section 3); and (d) inventories of the files used, with their SHA-256 hashes. The DNA monthly item-level
 files are covered by the open-data licence of the Paraguayan State set in
 Decree 4064 (Annex II), as identified in the official catalogue entry; it
 permits transformation and distribution with attribution (section 1). Please
@@ -29,7 +30,7 @@ check the current terms with each publisher before reusing the data.
   Public URLs, no credentials. Vintage retrieved on 2026-09-23.
 - **Identity:** size and SHA-256 of each plain CSV in
   `projects/45-fertilizer-import-substitution/data/download/dna_inventory_2015_2024.csv`.
-  `code/download_dna.py` rejects any file whose bytes differ (a revision by the
+  `src/download_dna.py` rejects any file whose bytes differ (a revision by the
   publisher), because the results refer to the inventoried vintage.
 - **Content:** the files do not name importers or carry tax identifiers; they
   include a ciphered declaration number and free-text goods descriptions. The
@@ -56,7 +57,7 @@ check the current terms with each publisher before reusing the data.
   `data/ASIGNACION_ORIGEN.csv` contains origin labels only, each with the
   author's ISO alpha-2 assignment. No individual records are included. These
   labels are covered by the same licence and attribution as the aggregates.
-  The original files are downloaded at run time (`code/download_dna.py`) and
+  The original files are downloaded at run time (`src/download_dna.py`) and
   are not in the repository.
 - **Terms.** The monthly item-level files are covered by the open-data
   licence of the Paraguayan State set in Decree 4064 (Annex II), as
@@ -73,7 +74,7 @@ check the current terms with each publisher before reusing the data.
 
 ### Disclosure control of the released aggregates
 
-The released tables in `results/` pass through `code/suprimir.py`
+The released tables in `results/` pass through `src/suprimir.py`
 (`run_all.sh` runs it after the decomposition and before
 `check_release.py`).
 
@@ -101,7 +102,7 @@ The released tables in `results/` pass through `code/suprimir.py`
   with an origin pooled in the annual table or a withheld total; the four terms and the residual of
   `descomposicion_valor_unitario.csv` are left empty wherever one of its
   origin × position groups is pooled (in this release: all rows).
-- **Tested attacks.** `code/ataque_divulgacion.py` (run by `suprimir.py` and
+- **Tested attacks.** `src/ataque_divulgacion.py` (run by `suprimir.py` and
   by `test_45.DisclosureAttack`) repeats the three attacks found in the
   audit: decomposition terms combined with the position, annual and
   `OTHER_SUPPRESSED` cells; maximum share with the leader's cell when the
@@ -128,7 +129,7 @@ The released tables in `results/` pass through `code/suprimir.py`
   at retrieval).
 - **Identity:** the HTML page retrieved on 2026-10-12, SHA-256
   `b9048114f6e7f2abda83bf03d4263c9d7cd1bd7230e3d0461025ee7839a7a1fb`;
-  `code/download_m49.py` downloads it at run time and checks that hash (it
+  `src/download_m49.py` downloads it at run time and checks that hash (it
   matched on 2026-11-28); a local copy saved as
   `data/download/m49/<sha256>.html` is used only if its hash matches. Without
   network access and without such a copy, the script stops with
@@ -136,11 +137,38 @@ The released tables in `results/` pass through `code/suprimir.py`
 - **Not redistributed:** neither the page nor its country names and codes.
   The repository keeps only the author's assignment of the 66 customs origin
   labels to ISO alpha-2 codes (`data/ASIGNACION_ORIGEN.csv`, with the page URL
-  and hash as evidence). At run time, `code/download_m49.py` adds the M49
+  and hash as evidence). At run time, `src/download_m49.py` adds the M49
   names and codes from the verified page and writes
   `data/download/m49/CORRESPONDENCIA_ORIGEN.csv` (not versioned), which
-  `code/verificar.py` checks against the page.
+  `src/verificar.py` checks against the page.
 - **Terms: not verified.** The UN terms were not checked; the repository
   holds no copy of the page and none of its names or M49 codes, only the
   ISO alpha-2 codes the author assigned to each label. Cite as:
   *United Nations Statistics Division, M49 standard, accessed 2026-10-12.*
+
+## 3. Monthly fertilizer imports of eleven countries: UN Comtrade (project 45)
+
+- **Publisher:** United Nations Statistics Division, UN Comtrade,
+  <https://comtradeplus.un.org>; public preview service, no credentials.
+- **Retrieved:** 2026-12-23, in 192 requests, January 2018 to December 2025, eleven Latin American reporters (Bolivia included, used
+  only in a variant), world total and imports from Russia, Belarus and China,
+  by six-digit fertilizer product.
+- **Identity:** number of rows and SHA-256 of the data rows of each response in
+  `projects/45-fertilizer-import-substitution/data/download/comtrade_inventory.csv`.
+  Comtrade revises its data; `src/region.py` stops if a response differs.
+- **Not redistributed:** no Comtrade record is in the repository. It holds
+  the author's estimates and, per country, the change in purchases, the base
+  volume and the share of Russia and Belarus, added up over the products
+  compared (`results/region/`).
+- **Terms: read on 2026-12-23, not consistent across pages.** The
+  re-dissemination page
+  (<https://uncomtrade.org/docs/re-dissemination-of-data/>) treats new
+  indicators and analytical measures as transformed data and allows a few tables
+  and graphs. The policy page
+  (<https://uncomtrade.org/docs/policy-on-comtrade-data-use/>) and the licence
+  (<https://comtrade.un.org/en/license-agreement>) are more restrictive on
+  redistribution and automated downloading. No permission was requested. For that reason
+  this repository has no program that downloads from Comtrade: the address, the
+  query and the steps are in the project README (*Obtaining the Comtrade data*),
+  and whoever repeats the comparison should read the current terms first.
+  Attribution: *Source: UN Comtrade; calculations by the author.*

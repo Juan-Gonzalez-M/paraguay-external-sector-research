@@ -1,0 +1,9 @@
+item,value
+p_permutation_within_product,0.5672
+p_permutation_country_baskets,0.6062
+leave_one_country_min,0.018405
+leave_one_country_max,0.17516
+leave_one_product_min,0.044627
+leave_one_product_max,0.089293
+false_dates_12_month_base_min,-0.474972
+false_dates_12_month_base_max,0.341694

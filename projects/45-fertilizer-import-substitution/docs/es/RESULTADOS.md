@@ -1,6 +1,6 @@
 # Resultados vigentes — análisis v3
 
-> Nota de la versión pública: las rutas de este documento (`codigo/`, `datos/`, `resultados/...`) son las del entorno original. En este repositorio: `code/`, `data/`, `results/` (tablas agregadas) y `results/_runs/<corrida>/` (corridas nuevas). Véase `README.md` de esta carpeta.
+> Nota de la versión pública: las rutas de este documento (`codigo/`, `datos/`, `resultados/...`) son las del entorno original. En este repositorio: `src/`, `data/`, `results/` (tablas agregadas) y `results/_runs/<corrida>/` (corridas nuevas). Véase `README.md` de esta carpeta.
 
 **La parte de la pérdida de volumen del líder previo que compensan otros orígenes varía entre los seis episodios seleccionados** [redacción revisada en la versión pública; el original decía que la sustitución «es heterogénea»]. Dos de seis episodios muestran compensación completa de la caída del líder. En 2022 los tres productos muestran compensación parcial y cantidades totales inferiores a la media 2020–2021. Esto no identifica un efecto causal de guerra, sanciones o logística.
 
@@ -25,9 +25,9 @@ En el seguimiento 2023 de los episodios 2022, cantidades totales frente a la ref
 
 ## Concentración y valores unitarios
 
-La concentración puede reaparecer en otro origen. En urea, el HHI queda entre 0,39 y 0,40 en 2021, entre 0,25 y 0,26 en 2022 y entre 0,73 y 0,74 en 2024 (cotas calculadas solo con las celdas publicadas; el índice se retiene donde hay orígenes agrupados; redacción revisada en la sesión 11); en 2024 Bolivia concentra 84,47% de los kilos IC04 observados. En DAP, China concentra 77,66% en 2024, HHI entre 0,63 y 0,64. Estas cifras describen la composición del régimen; no dependencia sobre producción/consumo domésticos ni causalidad entre concentración y caídas.
+La concentración puede reaparecer en otro origen. En urea, el HHI queda entre 0,39 y 0,40 en 2021, entre 0,25 y 0,26 en 2022 y entre 0,73 y 0,74 en 2024 (cotas calculadas solo con las celdas publicadas; el índice se retiene donde hay orígenes agrupados; redacción revisada en la versión pública); en 2024 Bolivia concentra 84,47% de los kilos IC04 observados. En DAP, China concentra 77,66% en 2024, HHI entre 0,63 y 0,64. Estas cifras describen la composición del régimen; no dependencia sobre producción/consumo domésticos ni causalidad entre concentración y caídas.
 
-Los valores unitarios FOB/kg en 2022 aumentan frente a 2020–2021: urea 93,57%, cloruro de potasio 180,02% y DAP83,27%. No se denominan aumentos de precio homogéneo. La descomposición por origen×posición nacional se calcula, pero sus cuatro términos se retienen en la tabla publicada (n.p., control de divulgación, sesión 11): en todos los episodios hay grupos agrupados y los términos de entrada y salida, con las celdas publicadas, devolvían celdas de una sola fila de declaración. La descomposición completa de los seis episodios está en `resultados/descomposicion_v1/`.
+Los valores unitarios FOB/kg en 2022 aumentan frente a 2020–2021: urea 93,57%, cloruro de potasio 180,02% y DAP83,27%. No se denominan aumentos de precio homogéneo. La descomposición por origen×posición nacional se calcula, pero sus cuatro términos se retienen en la tabla publicada (n.p., control de divulgación): en todos los episodios hay grupos agrupados y los términos de entrada y salida, con las celdas publicadas, devolvían celdas de una sola fila de declaración. La descomposición completa de los seis episodios está en `resultados/descomposicion_v1/` del registro original (no distribuida).
 
 ## Sensibilidades
 

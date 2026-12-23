@@ -2,9 +2,11 @@
 
 > **Preliminary and exploratory research in progress.** Results may change; projects move to their own repositories as they mature. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
 
+## Main finding
+
 **Main result so far (project 45, descriptive pilot).** Among eligible
-IC04 product-years for three fertilizer products in Paraguayan customs
-records (2015–2024), six met the primary rule, which uses a two-year
+product-years of imports for consumption (customs regime IC04) for three
+fertilizer products in Paraguayan customs records (2015–2024), six met the primary rule, which uses a two-year
 reference, a previous leader share of at least 50% and a leader decline of at
 least 30%. Other origins fully offset the decline in two DAP episodes, in
 which total quantities rose. All three 2022 episodes showed partial offsets
@@ -13,19 +15,26 @@ convention used, the accounting contribution of the share change is at least
 45% in every episode; by construction,
 the full offsets are the episodes in which total volume did not fall. This reading is sensitive: against 2021 alone the 2022
 potassium chloride ratio turns negative (0.115 to −0.080) and DAP 2022 is no
-longer an episode; with IC04+IC09 the selected episodes are the same and the
+longer an episode; if goods cleared from bonded warehouses (regime IC09)
+are added, the selected episodes are the same and the
 urea ratio is withheld by the disclosure control (stability refers to those
 episodes only); against the same 2020–2021 reference, in 2023 other origins
 more than offset Russia's fall, with ratios of 1.101 for urea and 1.143 for
-potassium chloride, outside the rule (`results/seguimiento/`, `results/candidatos.csv`,
-`results/candidatos_sensibilidades.csv`). Total volume is not demand,
+potassium chloride, outside the rule (files `seguimiento/`, `candidatos.csv` and `candidatos_sensibilidades.csv`
+in the `results/` folder of the project). The question was also taken to ten Latin
+American countries with monthly data: purchases fell in nine of them (27% in
+Paraguay; 8% for the ten together, 23% without Brazil; the Dominican Republic's
+small fall depends on how kilograms are imputed), and the comparison does not inform on whether suppliers were replaced
+(`region/`, in the same folder). Total volume is not demand,
 and DAP rests on few declarations. Released tables withhold any
 kilograms or FOB of a single declaration row, also by difference
 (`DATA_SOURCES.md`). The design is
-retrospective and descriptive, with no sampling inference (no p-values or
-standard errors; the episodes are not independent shocks). See [the project
+retrospective and descriptive, with no sampling inference for the episodes (no p-values or
+standard errors; they are not independent shocks). See [the project
 README](projects/45-fertilizer-import-substitution/) for the sensitivities
 and limitations.
+
+## What it does
 
 Research on the exchange rate, external shocks and imported inputs in
 Paraguay, a small, open, partially dollarized, commodity-exporting economy
@@ -36,11 +45,11 @@ labelled as such. The wider research agenda is described in
 
 | Project | Question | Status | In this repository |
 |---|---|---|---|
-| [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset the drop in total volume? | in progress (descriptive pilot) | code, aggregate results, Spanish research record |
+| [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset what that origin lost? | in progress (descriptive pilot) | code, aggregate results, Spanish research record |
 | Regional exposure to global financial and oil-supply news | How does Paraguay's response to global monetary and oil-supply news compare with that of eight other South American economies? | in progress | description only |
 | Argentine exchange-rate shocks and cross-border activity | What do visitor-survey margins and trade and price series permit one to say about cross-border shopping and spillovers from Argentine exchange-rate episodes? | in progress | description only |
 
-## Projects described without code
+### Projects described without code
 
 **Regional exposure to global financial and oil-supply news.** Panel local
 projections with HAC inference for nine South American economies, comparing
@@ -58,30 +67,37 @@ using a constructed parallel-market real exchange rate. Associations are
 retrospective and not causal. Code will be added when the redistribution
 terms of its sources have been checked.
 
-## Conventions
+## Data
 
 - Every input is public; licence status is recorded per source in
   [DATA_SOURCES.md](DATA_SOURCES.md) ("not verified" where the terms could not
   be confirmed).
-- Raw files are not redistributed. Downloaders verify each file's SHA-256
-  against the inventoried vintage and reject revised files.
-- I used AI tools to help write and review the code, and verified the reported results against scripted outputs.
+- Raw files are not redistributed. The customs files and the country list are
+  downloaded at run time and checked by SHA-256 against the inventoried vintage;
+  a revised file is rejected. The monthly trade data of the regional comparison
+  have to be obtained from UN Comtrade by the user, under its terms: the address
+  and the steps are in the [project README](projects/45-fertilizer-import-substitution/#obtaining-the-comtrade-data).
 
 ## Reproduce
 
 ```sh
 ./run_all.sh 45         # project 45: download (~16.5 GB), extract, analyse, verify
+./run_all.sh 45-region  # project 45: regional comparison, once the UN Comtrade responses are in place
 ./run_all.sh            # same as ./run_all.sh 45
 ```
 
 Python dependencies (release-run versions) are pinned in
 [requirements.txt](requirements.txt): `pip install -r requirements.txt`. The
-published CSVs can be checked against each project's `results/SHA256SUMS`.
+published CSVs can be checked against `results/SHA256SUMS` in the project folder.
 Project 45 reproduces only if the 120 downloaded customs CSV files and the M49
 page match the recorded SHA-256 byte for byte; otherwise the run stops. Both are
 downloaded at run time (a local copy with the same hash is accepted); without
-network access and without such copies, project 45 cannot be rebuilt. See each
-project's README for requirements and outputs.
+network access and without such copies, project 45 cannot be rebuilt. See the
+project README for requirements and outputs.
+
+## Repository structure
+
+`projects/NN-slug/` one folder per project, each with `README.md`, `src/` code and tests, `data/`, `results/` (with `SHA256SUMS`), `paper/`, `slides/` and `docs/` · `run_all.sh` entry point that delegates to a project · `requirements.txt` · `DATA_SOURCES.md` · `CHANGELOG.md` · `CITATION.cff` · `LICENSE`.
 
 ## Citation and licence
 
@@ -99,3 +115,7 @@ individual records are reproduced (see [DATA_SOURCES.md](DATA_SOURCES.md)).
 Cite with [CITATION.cff](CITATION.cff).
 
 *This repository is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay, of the Paraguayan State or of any other institution, and is not sponsored or endorsed by any of them; it is independent research using public data. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*
+
+## Use of AI tools
+
+AI tools assisted with writing and reviewing the code and documentation. All reported results were verified against scripted outputs, and the analysis, interpretation and conclusions are the author's own.
