@@ -49,7 +49,7 @@ labelled as such. Projects move to their own repositories as they mature. The wi
 
 | Project | Question | Status | In this repository |
 |---|---|---|---|
-| [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset what that origin lost? | research brief (preliminary; descriptive pilot) | code, aggregate results, Research Brief and slides, Spanish research record |
+| [45 — When Imports from the Dominant Origin Fall: Reallocation and Total Volume in Paraguay's Fertilizer Imports](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset what that origin lost? | research brief (preliminary; descriptive pilot) | code, aggregate results, Research Brief and slides, Spanish research record |
 | Regional exposure to global financial and oil-supply news | How does Paraguay's response to global monetary and oil-supply news compare with that of eight other South American economies? | in progress | description only |
 | Argentine exchange-rate shocks and cross-border activity | What do visitor-survey margins and trade and price series permit one to say about cross-border shopping and spillovers from Argentine exchange-rate episodes? | in progress | description only |
 
@@ -71,17 +71,6 @@ using a constructed parallel-market real exchange rate. Associations are
 retrospective and not causal. Code will be added when the redistribution
 terms of its sources have been checked.
 
-## Data
-
-- Every input is public; licence status is recorded per source in
-  [DATA_SOURCES.md](DATA_SOURCES.md) ("not verified" where the terms could not
-  be confirmed).
-- Raw files are not redistributed. The customs files and the country list are
-  downloaded at run time and checked by SHA-256 against the inventoried vintage;
-  a revised file is rejected. The monthly trade data of the regional comparison
-  have to be obtained from UN Comtrade by the user, under its terms: the address
-  and the steps are in the [project README](projects/45-fertilizer-import-substitution/#obtaining-the-comtrade-data).
-
 ## Reproduce
 
 ```sh
@@ -98,6 +87,17 @@ page match the recorded SHA-256 byte for byte; otherwise the run stops. Both are
 downloaded at run time (a local copy with the same hash is accepted); without
 network access and without such copies, project 45 cannot be rebuilt. See the
 project README for requirements and outputs.
+
+## Data
+
+- Every input is public; licence status is recorded per source in
+  [DATA_SOURCES.md](DATA_SOURCES.md) ("not verified" where the terms could not
+  be confirmed).
+- Raw files are not redistributed. The customs files and the country list are
+  downloaded at run time and checked by SHA-256 against the inventoried vintage;
+  a revised file is rejected. The monthly trade data of the regional comparison
+  have to be obtained from UN Comtrade by the user, under its terms: the address
+  and the steps are in the [project README](projects/45-fertilizer-import-substitution/#obtaining-the-comtrade-data).
 
 ## Repository structure
 
