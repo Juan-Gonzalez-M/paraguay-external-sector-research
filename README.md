@@ -1,6 +1,8 @@
 # Paraguay external sector research
 
-> **Preliminary and exploratory research in progress.** Results may change; projects move to their own repositories as they mature. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
+**Preliminary and exploratory research in progress.** Results are descriptive, can change, and are not an official statistic of any institution.
+
+The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
 
 ## Main finding
 
@@ -40,7 +42,7 @@ Research on the exchange rate, external shocks and imported inputs in
 Paraguay, a small, open, partially dollarized, commodity-exporting economy
 whose central bank targets inflation under a floating exchange rate. Causal
 claims are made only where the design supports them, and descriptive work is
-labelled as such. The wider research agenda is described in
+labelled as such. Projects move to their own repositories as they mature. The wider research agenda is described in
 [paraguay-research-agenda](https://github.com/Juan-Gonzalez-M/paraguay-research-agenda).
 
 | Project | Question | Status | In this repository |
@@ -114,7 +116,7 @@ Dirección Nacional de Aduanas (Paraguay), datos abiertos, Nivel Ítem; no
 individual records are reproduced (see [DATA_SOURCES.md](DATA_SOURCES.md)).
 Cite with [CITATION.cff](CITATION.cff).
 
-*This repository is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay, of the Paraguayan State or of any other institution, and is not sponsored or endorsed by any of them; it is independent research using public data. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*
+*This repository is not an official publication or statistic of the DNA/DNIT, of the Central Bank of Paraguay, of the Paraguayan State or of any other institution, and is not sponsored or endorsed by any of them; it is independent research using public data.*
 
 ## Use of AI tools
 

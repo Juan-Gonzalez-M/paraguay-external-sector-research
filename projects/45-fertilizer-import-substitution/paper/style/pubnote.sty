@@ -2,8 +2,18 @@
 % Cover with title, author, affiliation, date, abstract, JEL codes, keywords and disclaimer (empty author,
 % affiliation or disclaimer = line not printed, for the anonymized manuscript); running head;
 % every float centred; small captions; booktabs tables. Uses only packages of a basic TeX distribution.
+% Option spanish: cover labels in Spanish (default: English). "Cuadro", "Figura" and "Referencias" come from babel,
+% which the document loads with its own spanish option.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{style/pubnote}[2026/12/20 Common layout of the public notes]
+\ProvidesPackage{style/pubnote}[2026/12/22 Common layout of the public notes]
+\newcommand{\pub@abstractname}{Abstract}
+\newcommand{\pub@jelname}{JEL codes}
+\newcommand{\pub@keywordsname}{Keywords}
+\DeclareOption{spanish}{%
+  \renewcommand{\pub@abstractname}{Resumen}%
+  \renewcommand{\pub@jelname}{C\'odigos JEL}%
+  \renewcommand{\pub@keywordsname}{Palabras clave}}
+\ProcessOptions\relax
 \RequirePackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -97,10 +107,10 @@
   \if\relax\detokenize\expandafter{\pubaffiliation}\relax\else{\noindent\color{pubmuted}\pubaffiliation\par}\vspace{2pt}\fi
   {\noindent\color{pubmuted}\pubdate\par}\vspace{10pt}%
   {\noindent\color{pubaccent}\rule{\linewidth}{0.4pt}\par}\vspace{12pt}%
-  {\noindent\small\bfseries Abstract\par}\vspace{4pt}%
+  {\noindent\small\bfseries\pub@abstractname\par}\vspace{4pt}%
   {\small\noindent\@pubabstract\par}\vspace{10pt}%
-  {\small\noindent\textbf{JEL codes:} \pubjel\par}\vspace{3pt}%
-  {\small\noindent\textbf{Keywords:} \pubkeywords\par}%
+  {\small\noindent\textbf{\pub@jelname:} \pubjel\par}\vspace{3pt}%
+  {\small\noindent\textbf{\pub@keywordsname:} \pubkeywords\par}%
   \vfill
   \if\relax\detokenize\expandafter{\pubdisclaimer}\relax\else{\footnotesize\color{pubmuted}\noindent\pubdisclaimer\par}\fi
   \ifx\pubnotice\@empty\else{\vspace{4pt}\footnotesize\color{pubmuted}\noindent\pubnotice\par}\fi
