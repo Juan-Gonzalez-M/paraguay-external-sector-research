@@ -38,6 +38,8 @@ and limitations.
 
 ## What it does
 
+Version 1.2.0 (23 December 2026); what changed is in [`CHANGELOG.md`](CHANGELOG.md).
+
 Research on the exchange rate, external shocks and imported inputs in
 Paraguay, a small, open, partially dollarized, commodity-exporting economy
 whose central bank targets inflation under a floating exchange rate. Causal
