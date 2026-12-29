@@ -2,7 +2,7 @@
 
 *The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*
 
-**Status: in progress. Descriptive pilot; preliminary results that may change.**
+**Status: research brief. Descriptive pilot; preliminary results that may change.**
 
 **Main result.** Among eligible IC04 product-years for three fertilizer
 products, six met the primary rule, which uses a two-year reference, a

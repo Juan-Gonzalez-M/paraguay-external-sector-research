@@ -49,7 +49,7 @@ labelled as such. Projects move to their own repositories as they mature. The wi
 
 | Project | Question | Status | In this repository |
 |---|---|---|---|
-| [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset what that origin lost? | in progress (descriptive pilot) | code, aggregate results, Spanish research record |
+| [45 — Substitution across origins in imported fertilizer inputs](projects/45-fertilizer-import-substitution/) | When registered imports from the dominant origin of a fertilizer product fall, do other origins offset what that origin lost? | research brief (preliminary; descriptive pilot) | code, aggregate results, Research Brief and slides, Spanish research record |
 | Regional exposure to global financial and oil-supply news | How does Paraguay's response to global monetary and oil-supply news compare with that of eight other South American economies? | in progress | description only |
 | Argentine exchange-rate shocks and cross-border activity | What do visitor-survey margins and trade and price series permit one to say about cross-border shopping and spillovers from Argentine exchange-rate episodes? | in progress | description only |
 
