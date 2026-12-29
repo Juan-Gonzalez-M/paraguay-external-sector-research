@@ -1,4 +1,4 @@
-# Substitution across origins in imported fertilizer inputs (project 45)
+# When Imports from the Dominant Origin Fall: Reallocation and Total Volume in Paraguay's Fertilizer Imports (project 45)
 
 *The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*
 
