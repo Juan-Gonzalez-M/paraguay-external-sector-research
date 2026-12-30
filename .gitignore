@@ -6,3 +6,7 @@ __pycache__/
 *.part
 projects/*/results/_runs/
 projects/*/data/download/m49/
+# Local data outside Git: large or not redistributable (external), by entity or by person (restricted)
+**/data/external/
+**/data/restricted/*
+!**/data/restricted/README.md
